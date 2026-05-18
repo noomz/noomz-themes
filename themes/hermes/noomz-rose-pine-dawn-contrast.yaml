@@ -1,0 +1,56 @@
+name: noomz-rose-pine-dawn-contrast
+description: Rosé Pine Dawn high-contrast light skin
+
+colors:
+  banner_border: "#cecacd"
+  banner_title: "#575279"
+  banner_accent: "#907aa9"
+  banner_dim: "#9893a5"
+  banner_text: "#575279"
+  ui_accent: "#907aa9"
+  ui_label: "#685380"
+  ui_ok: "#3c676f"
+  ui_error: "#8e4459"
+  ui_warn: "#c17814"
+  prompt: "#575279"
+  input_rule: "#cecacd"
+  response_border: "#907aa9"
+  session_label: "#685380"
+  session_border: "#cecacd"
+  status_bar_bg: "#fffaf3"
+  status_bar_text: "#575279"
+  status_bar_strong: "#685380"
+  status_bar_dim: "#9893a5"
+  status_bar_good: "#3c676f"
+  status_bar_warn: "#c17814"
+  status_bar_bad: "#c54943"
+  status_bar_critical: "#8e4459"
+  voice_status_bg: "#fffaf3"
+  selection_bg: "#dfdad9"
+  completion_menu_bg: "#f2e9e1"
+  completion_menu_current_bg: "#dfdad9"
+  completion_menu_meta_bg: "#fffaf3"
+  completion_menu_meta_current_bg: "#f4ede8"
+
+spinner:
+  waiting_faces: ["(✿)", "(❀)", "(✾)", "(✽)"]
+  thinking_faces: ["(✿)", "(☾)", "(❀)", "(☽)"]
+  thinking_verbs:
+    - reading
+    - checking palette
+    - composing
+    - reasoning
+    - applying colors
+  wings:
+    - ["⟪", "⟫"]
+    - ["‹", "›"]
+
+branding:
+  agent_name: "Hermes Agent"
+  welcome: "Welcome to Hermes Agent! Type your message or /help for commands."
+  goodbye: "Goodbye! ⚕"
+  response_label: " ⚕ Hermes "
+  prompt_symbol: "❯"
+  help_header: "[?] Available Commands"
+
+tool_prefix: "│"
