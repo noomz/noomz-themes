@@ -49,6 +49,21 @@ DENSITY_WEIGHTS = {
     "terminal": 0.02,
 }
 
+# Use-case weightings for the scenario matrix: the same axes, read for one situation
+# each. Small screen is the density-first composite above. Dark and light mode carry
+# no score, because no trial found a typeface x polarity interaction; those columns
+# name the weight the declared stem band picks instead.
+#   hi_res: many pixels per em, so the outline arrives intact and hinting is moot.
+#   low_res: few pixels per em, so what counts is what survives the rasteriser.
+#   small_size: small physical size on any screen, where x-height carries the evidence.
+SCENARIO_WEIGHTS = {
+    "hi_res": {"distinction": 0.30, "aperture": 0.15, "density": 0.15,
+               "monoline": 0.15, "rhythm": 0.15, "weights": 0.10},
+    "low_res": {"raster": 0.50, "hinting": 0.20, "monoline": 0.15, "aperture": 0.15},
+    "small_size": {"aperture": 0.40, "distinction": 0.25, "monoline": 0.20,
+                   "density": 0.15},
+}
+
 # What each axis rests on. Rendered into the method section so the evidence status
 # of every score is visible in the document rather than implied by it.
 EVIDENCE = {
@@ -80,6 +95,10 @@ EVIDENCE = {
     "rendering": ("capability",
                   "Hinting and outline format are robustness across rasterisers. No "
                   "study here compares rendering stacks for fatigue."),
+    "raster": ("measured, no trial",
+               "Nearest code-critical pair after FreeType rasterises both glyphs at "
+               "13&nbsp;px with the font's own hinting. It shows which shapes merge "
+               "at low pixel counts; no trial links this distance to reading errors."),
 }
 
 AXIS_LABELS = {
@@ -92,6 +111,7 @@ AXIS_LABELS = {
     "compact": "columns per screen",
     "terminal": "terminal furniture",
     "rendering": "rendering stack",
+    "raster": "distinction at 13 px",
 }
 
 RADAR_AXES = ["distinction", "aperture", "density", "rhythm",
@@ -614,6 +634,21 @@ def pair_distances(family: Family) -> tuple[dict[str, float], dict[str, float], 
     return raw, effective, lifted
 
 
+def raster_nearest(family: Family) -> tuple[str, float] | None:
+    """Closest code-critical pair as rasterised at reading size, with hinting applied.
+
+    No cue lifts a pair here: at 13 px a cue either survives in the pixels, and the
+    distance shows it, or it does not.
+    """
+    pairs = get(family.confusion, "render", "pairs", default={}) or {}
+    critical = {pair: value for pair, value in pairs.items()
+                if pair in CRITICAL_PAIRS and isinstance(value, (int, float))}
+    if not critical:
+        return None
+    pair = min(critical, key=lambda key: critical[key])
+    return pair, critical[pair]
+
+
 def furniture_score(family: Family) -> tuple[float, str]:
     cell = family.cell
     checks = [cell.get(key) for key in FURNITURE_KEYS]
@@ -754,6 +789,17 @@ def score_family(family: Family, bands: dict[str, tuple[float, float]]) -> None:
     scores["compact"] = scale(cols, *bands["cols"])
     details["compact"] = f"{cols:.1f} columns per 1000 px at {ink.get('advance_px', 0):.2f} px/cell"
 
+    nearest = raster_nearest(family)
+    if nearest is None:
+        scores["raster"] = 0.0
+        details["raster"] = "unmeasured at 13 px"
+    else:
+        scores["raster"] = scale(nearest[1], *bands["raster"])
+        details["raster"] = f"nearest critical pair at 13 px {nearest[0]} at {nearest[1]:.3f}"
+    hinted = any((face.get("vertical") or {}).get("has_instructions") for face in family.faces)
+    scores["hinting"] = 100.0 if hinted else 0.0
+    details["hinting"] = "hinted" if hinted else "no hinting instructions"
+
     family.scores = {key: round(value, 1) for key, value in scores.items()}
     family.details = details
 
@@ -781,6 +827,7 @@ def compute_bands(families: list[Family]) -> dict[str, tuple[float, float]]:
         "density": flat([f.ink.get("ink_body") for f in families]),
         "rhythm": flat([f.vertical.get("default_line_height_em") for f in families]),
         "x_height": flat([f.vertical.get("x_height_em") for f in families]),
+        "raster": [nearest[1] for nearest in map(raster_nearest, families) if nearest],
     }
     bands: dict[str, tuple[float, ...]] = {
         # observed spread, used for the two axes that are rankings rather than
@@ -789,6 +836,8 @@ def compute_bands(families: list[Family]) -> dict[str, tuple[float, float]]:
                       round(percentile(values["confusion"], 0.95), 4)),
         "cols": (round(percentile(values["cols"], 0.05), 2),
                  round(percentile(values["cols"], 0.95), 2)),
+        "raster": (round(percentile(values["raster"], 0.10), 4),
+                   round(percentile(values["raster"], 0.95), 4)),
         # observed reference values, printed in the method for context
         "contrast_observed": (round(percentile(values["contrast"], 0.05), 3),
                               round(percentile(values["contrast"], 0.95), 3)),
@@ -828,6 +877,11 @@ def base_css(path: str) -> str:
 
 
 EXTRA_CSS = """
+.toc{border:1px solid var(--line);padding:8px 14px;margin:14px 0 18px;font-size:14px}
+.toc b{color:var(--dim);font-weight:600}
+.toc ol{margin:4px 0 0;padding-left:20px;columns:2 16rem;column-gap:24px}
+.toc a{color:var(--accent)}
+h2[id]{scroll-margin-top:12px}
 .specimen{background:#fff;border:1px solid var(--line);padding:10px 12px;margin-bottom:14px}
 .specimen.light .screen{color:#000;background:var(--spec-bg)}
 .specimen .screen{font-synthesis:none}
@@ -2349,7 +2403,7 @@ measurement. A <i>full release</i> comes from the Homebrew cask's upstream archi
 
 def evidence_table() -> str:
     rows = []
-    for axis in RADAR_AXES:
+    for axis in RADAR_AXES + ["raster"]:
         status, note = EVIDENCE[axis]
         css = {"supported": "ok", "trade-off": "bad"}.get(status, "mid")
         rows.append(f'<tr><td><code>{esc(axis)}</code><br>'
@@ -2360,17 +2414,63 @@ def evidence_table() -> str:
                  "".join(rows), "evidence table", "matrix", "text-align:left")
 
 
+def weight_cell(item: dict[str, Any] | None) -> str:
+    """A td for the weight a polarity band picks: name, a plain verdict against the
+    band, and the measured stem for anyone who wants the number."""
+    if not item:
+        return "<td>&mdash;</td>"
+    name = item["subfamily"] or str(item["weight_class"])
+    low, high = item["band"]
+    if item["in_band"]:
+        verdict = '<span class="yes">&#10003; fits</span>'
+    elif item["stem_em"] < low:
+        verdict = '<span class="part">too thin</span>'
+    else:
+        verdict = '<span class="part">too heavy</span>'
+    title = (f"stem {item['stem_em']:.3f} em; target band {low:.3f}&ndash;{high:.3f} em")
+    return (f"<td{sort_attr(item['stem_em'])} title=\"{title}\"><code>{esc(name)}</code> "
+            f"{verdict} <span class=\"dimtxt\">{item['stem_em']:.3f}</span></td>")
+
+
+SCENARIO_COLUMNS = [
+    ("marathon", "long-session<br>(reference)"),
+    ("density_first", "small<br>screen"),
+    ("hi_res", "hi-res<br>screen"),
+    ("low_res", "low-res<br>screen"),
+    ("small_size", "small<br>font size"),
+]
+
+
+def scenario_table(families: list[Family]) -> str:
+    """Font x use case. Scores within noise of a column's best are marked."""
+    best = {key: max(f.scores.get(key, 0.0) for f in families) for key, _ in SCENARIO_COLUMNS}
+    rows = []
+    for rank, family in enumerate(families, start=1):
+        cells = []
+        for key, _label in SCENARIO_COLUMNS:
+            value = family.scores.get(key, 0.0)
+            text = f"{value:.1f}"
+            if best[key] - value < NOISE_POINTS:
+                text = f'<span class="yes">{text}</span>'
+            cells.append(f"<td{sort_attr(value)}>{text}</td>")
+        rows.append(
+            f"<tr><td{sort_attr(rank)}>{rank}</td>"
+            f'<td class="name"><a href="#{esc(slug(family.name))}">{esc(family.name)}</a></td>'
+            + "".join(cells)
+            + weight_cell(family.weight_for("dark"))
+            + weight_cell(family.weight_for("light"))
+            + "</tr>")
+    header = ("<tr><th>#</th><th>font</th>"
+              + "".join(f"<th>{label}</th>" for _key, label in SCENARIO_COLUMNS)
+              + "<th>dark mode<br>weight</th><th>light mode<br>weight</th></tr>")
+    return table(header, "".join(rows), "scenario matrix", "matrix sortable")
+
+
 def polarity_table(families: list[Family]) -> str:
     rows = []
     for family in families:
         light = family.weight_for("light")
         dark = family.weight_for("dark")
-        def cell(item: dict[str, Any] | None) -> str:
-            if not item:
-                return "&mdash;"
-            name = item["subfamily"] or str(item["weight_class"])
-            flag = "" if item["in_band"] else ' <span class="flag">outside band</span>'
-            return f"<code>{esc(name)}</code> <span class=\"dimtxt\">{item['stem_em']:.3f}</span>{flag}"
         same = (light and dark and light["weight_class"] == dark["weight_class"])
         if same:
             if light and light["in_band"]:
@@ -2385,8 +2485,7 @@ def polarity_table(families: list[Family]) -> str:
             verdict = "step up for dark"
         rows.append(
             f'<tr><td><a href="#{esc(slug(family.name))}"><code>{esc(family.name)}</code></a></td>'
-            f"<td{sort_attr(light and light['stem_em'])}>{cell(light)}</td>"
-            f"<td{sort_attr(dark and dark['stem_em'])}>{cell(dark)}</td>"
+            + weight_cell(light) + weight_cell(dark) +
             f"<td>{esc(verdict)}</td></tr>")
     return table("<tr><th>font</th><th>light mode (dark ink on light paper)</th>"
                  "<th>dark mode (light ink on dark paper)</th><th>verdict</th></tr>",
@@ -2549,6 +2648,9 @@ def build_document(families: list[Family], bands: dict[str, tuple[float, float]]
         f"{bands['confusion'][1]:.3f}.",
         f"<b>observed</b> columns per 1000 px {bands['cols'][0]:.1f} &rarr; 0 and "
         f"{bands['cols'][1]:.1f} &rarr; 100 (5th&ndash;95th percentile)",
+        f"<b>observed</b> nearest code-critical pair at 13&nbsp;px {bands['raster'][0]:.3f} "
+        f"&rarr; 0 and {bands['raster'][1]:.3f} &rarr; 100 (10th&ndash;95th percentile); "
+        "used only by the scenario matrix",
         f"<b>band</b> ink density {bands['density'][0]:.4f}&ndash;{bands['density'][1]:.4f} of the "
         f"cell scores 100, falling to 0 at {bands['density'][2]:.4f} and {bands['density'][3]:.4f}",
         f"<b>band</b> default line height {bands['rhythm'][0]:.2f}&ndash;{bands['rhythm'][1]:.2f} em "
@@ -2576,6 +2678,8 @@ def build_document(families: list[Family], bands: dict[str, tuple[float, float]]
 {meta.get('face_count', 0)} faces, outlines via fontTools and rasterisation via FreeType.
 Generated by <code>scripts/font-report.py</code> from <code>docs/font-metrics.json</code>.</p>
 <p class="note">{inventory_note(meta)}</p>
+
+{CONTENTS_MARK}
 
 <div class="verdict">
 <p><strong>Long-session ranking: {esc(top.name) if top else "&mdash;"}
@@ -2619,6 +2723,39 @@ deliberate glyph cue keeps it apart anyway, so it is not charged against the fon
              "<i>worst pair</i>, <i>stroke contrast</i> and <i>line height</i>, where the "
              "axes are read against the bands in the method.", bands,
              (meta.get("recent_fonts") or {}).get("cutoff_year"), reference)}
+
+<h2 id="scenarios">Which font for which screen</h2>
+<p class="note">The same measurements, read for one situation per column. Each score is a
+declared weighting of the axes, like the two leaderboard composites, and a
+<span class="yes">bold</span> score is within {NOISE_POINTS:.0f} points of that column's
+best &mdash; closer than that is noise.</p>
+<ul class="method">
+<li><b>Small screen</b>: the density-first composite from the leaderboard, unchanged.
+Narrow cells buy columns at a measured legibility cost.</li>
+<li><b>Hi-res screen</b> (Retina, 2&times;): enough pixels that the outline arrives intact,
+so the score is shape at design size &mdash; distinction .30, x-height .15, density .15,
+monolinearity .15, line spacing .15, weight range .10. It tracks long-session closely by
+construction.</li>
+<li><b>Low-res screen</b> (1&times;, about 96&nbsp;dpi): few pixels per em, so the score is what
+survives the rasteriser &mdash; distinction at 13&nbsp;px .50, hinting .20, monolinearity .15,
+x-height .15. Hinting counts on Linux and Windows; macOS ignores a font's hinting
+instructions, so on a Mac read the 13&nbsp;px distance and not the hinting credit. The
+raster is measured at that one size, so a pixel font drawn for another grid (Terminus-16)
+scores as it looks at 13&nbsp;px, not as it looks at its native size.</li>
+<li><b>Small font size</b>: small physical type on any screen. x-height .40 (the one
+<i>supported</i> axis: Dobres et al. 2016), distinction .25, monolinearity .20,
+density .15.</li>
+<li><b>Dark mode / light mode</b>: no score. Polarity does not change the ranking (Dobres et
+al. 2016 found no typeface &times; polarity interaction), so these columns only name the
+weight to use. <span class="yes">&#10003; fits</span> means the family has a weight whose
+stroke lands in the target thickness for that mode (dark 0.090&ndash;0.112&nbsp;em, light
+0.070&ndash;0.090&nbsp;em). <span class="part">too thin</span> or
+<span class="part">too heavy</span> means it has no weight there, and the one named is the
+closest it offers &mdash; usually because the family ships only Regular and Bold. The small
+grey number is the measured stroke thickness. The target bands are design convention, not
+research, so a miss is a reason to look closer, not a reason to drop the font.</li>
+</ul>
+{scenario_table(ranked)}
 
 {recent_section(ranked, families, meta.get("recent_fonts") or {}, meta)}
 
@@ -2800,11 +2937,40 @@ after installing or updating a font.</footer>
 """
 
 
+CONTENTS_MARK = "<!--contents-->"
+
+
+def with_contents(document: str) -> str:
+    """Give every h2 an id and put a linked list of them at CONTENTS_MARK.
+
+    Built from the finished document, so a section added later is listed without
+    anyone remembering to list it. Ids are prefixed so they cannot meet a font slug.
+    """
+    entries: list[tuple[str, str]] = []
+
+    def anchor(match: re.Match[str]) -> str:
+        section_id = match.group(1) or f"s-{slug(re.sub(r'<[^>]+>', '', match.group(2)))}"
+        if section_id in (item[0] for item in entries):
+            raise ValueError(f"two sections share the id {section_id!r}")
+        entries.append((section_id, match.group(2)))
+        return f'<h2 id="{section_id}">{match.group(2)}</h2>'
+
+    document = re.sub(r'<h2(?: id="([^"]+)")?>(.*?)</h2>', anchor, document)
+    items = "".join(f'<li><a href="#{esc(section_id)}">{title}</a></li>'
+                    for section_id, title in entries)
+    nav = f'<nav class="toc" aria-label="Contents"><b>Contents</b><ol>{items}</ol></nav>'
+    if document.count(CONTENTS_MARK) != 1:
+        raise ValueError("the document needs exactly one contents mark")
+    return document.replace(CONTENTS_MARK, nav)
+
+
 def score_all(families: list[Family], bands: dict[str, tuple[float, float]]) -> None:
     for family in families:
         score_family(family, bands)
         family.scores["marathon"] = composite(family.scores, MARATHON_WEIGHTS)
         family.scores["density_first"] = composite(family.scores, DENSITY_WEIGHTS)
+        for scenario, weights in SCENARIO_WEIGHTS.items():
+            family.scores[scenario] = composite(family.scores, weights)
 
 
 def write_webfont_control(families: list[Family], bands: dict[str, tuple[float, float]],
@@ -2894,7 +3060,7 @@ def main() -> None:
             meta["webfont_control"] = json.load(handle)
 
     css = base_css("docs/palette-report.html")
-    document = build_document(families, bands, css, meta)
+    document = with_contents(build_document(families, bands, css, meta))
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as handle:
         handle.write(document)
