@@ -28,7 +28,9 @@ def existing_kitty_stems():
     return {p.stem.lower().replace('_', '-') for p in KITTY_THEMES.glob('*.conf')}
 
 
-def ansi(v):
+def ansi(theme):
+    v = theme['vars']
+    accent = theme['colors']['accent']
     bg = pick(v, 'base', 'bg', 'bg0')
     fg = pick(v, 'text', 'fg')
     dim = pick(v, 'dim', 'grey1', 'dimGray', 'muted', 'comment', 'fgDim', 'subtle')
@@ -69,7 +71,7 @@ def ansi(v):
         color4=blue, color5=magenta, color6=cyan, color7=c7,
         color8=c8, color9=red_b, color10=green_b, color11=yellow_b,
         color12=blue_b, color13=mag_b, color14=cyan_b, color15=c15,
-        active_tab_foreground=bg, active_tab_background=cursor,
+        active_tab_foreground=bg, active_tab_background=v.get(accent, accent).lower(),
         inactive_tab_foreground=fg, inactive_tab_background=raised,
     )
 
@@ -104,8 +106,8 @@ def main():
             print(f'skip (kitty-themes has) {slug}')
             skipped += 1
             continue
-        vars_ = json.loads(path.read_text())['vars']
-        (OUT / f'{slug}.conf').write_text(render(slug, ansi(vars_)))
+        theme = json.loads(path.read_text())
+        (OUT / f'{slug}.conf').write_text(render(slug, ansi(theme)))
         wrote += 1
         print(f'wrote {slug}')
     print(f'done wrote={wrote} skipped={skipped}')
