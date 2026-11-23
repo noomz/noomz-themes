@@ -8,6 +8,18 @@ HERMES_SKINS_DIR="$ROOT/themes/hermes"
 VALIDATOR="$ROOT/scripts/validate-claude-theme.py"
 CCS_INSTANCES_DIR="$HOME/.ccs/instances"
 
+install_herdr() {
+  dest="${XDG_CONFIG_HOME:-$HOME/.config}/herdr/themes"
+  mkdir -p "$dest"
+  cp "$ROOT"/themes/herdr/*.toml "$dest/"
+  printf '%s\n' "Installed Herdr presets in $dest (active config unchanged)."
+}
+
+if [ "${1:-}" = "--herdr-only" ]; then
+  install_herdr
+  exit 0
+fi
+
 copy_claude_themes() {
   dest="$1"
   mkdir -p "$dest"
@@ -22,6 +34,7 @@ else
   python3 "$VALIDATOR" "$CLAUDE_THEMES_DIR"/*.json
 fi
 
+install_herdr
 copy_claude_themes "$HOME/.claude/themes"
 
 ccs_count=0
@@ -53,6 +66,7 @@ if [ -d "$KITTY_THEMES_DIR" ]; then
 fi
 
 printf '%s\n' "Installed noomz themes for Claude Code, pi.dev, Hermes Agent, and kitty."
+printf '%s\n' "Also available for Claude, pi, Hermes, and Herdr: tokyo-night-storm, ayu-light, ayu-mirage."
 if [ "$ccs_count" -gt 0 ]; then
   printf '%s\n' "CCS profiles updated: $ccs_count."
 fi

@@ -1,0 +1,56 @@
+name: sonokai-espresso
+description: Sonokai Espresso adapted for agent CLIs
+
+colors:
+  banner_border: "#b6aca8"
+  banner_title: "#e4e3e1"
+  banner_accent: "#a8a9e4"
+  banner_dim: "#b6aca8"
+  banner_text: "#e4e3e1"
+  ui_accent: "#81d0c9"
+  ui_label: "#85dad2"
+  ui_ok: "#a6cd77"
+  ui_error: "#fa8fa2"
+  ui_warn: "#f0c66f"
+  prompt: "#e4e3e1"
+  input_rule: "#6a5e59"
+  response_border: "#a8a9e4"
+  session_label: "#81d0c9"
+  session_border: "#6a5e59"
+  status_bar_bg: "#393230"
+  status_bar_text: "#e4e3e1"
+  status_bar_strong: "#a8a9e4"
+  status_bar_dim: "#b6aca8"
+  status_bar_good: "#a6cd77"
+  status_bar_warn: "#f0c66f"
+  status_bar_bad: "#f1977e"
+  status_bar_critical: "#fa8fa2"
+  voice_status_bg: "#393230"
+  selection_bg: "#49403c"
+  completion_menu_bg: "#354157"
+  completion_menu_current_bg: "#49403c"
+  completion_menu_meta_bg: "#393230"
+  completion_menu_meta_current_bg: "#413937"
+
+spinner:
+  waiting_faces: ["(λ)", "(μ)", "(ν)", "(∴)"]
+  thinking_faces: ["(λ)", "(∫)", "(∴)", "(∵)"]
+  thinking_verbs:
+    - reading
+    - checking palette
+    - composing
+    - reasoning
+    - applying colors
+  wings:
+    - ["⟪", "⟫"]
+    - ["‹", "›"]
+
+branding:
+  agent_name: "Hermes Agent"
+  welcome: "Welcome to Hermes Agent! Type your message or /help for commands."
+  goodbye: "Goodbye! ⚕"
+  response_label: " ⚕ Hermes "
+  prompt_symbol: "❯"
+  help_header: "[?] Available Commands"
+
+tool_prefix: "│"

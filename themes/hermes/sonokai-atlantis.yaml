@@ -1,0 +1,56 @@
+name: sonokai-atlantis
+description: Sonokai Atlantis adapted for agent CLIs
+
+colors:
+  banner_border: "#acb1bc"
+  banner_title: "#e1e3e4"
+  banner_accent: "#bfa3f4"
+  banner_dim: "#acb1bc"
+  banner_text: "#e1e3e4"
+  ui_accent: "#72cce8"
+  ui_label: "#7ad5f1"
+  ui_ok: "#9dd274"
+  ui_error: "#ff909e"
+  ui_warn: "#eacb64"
+  prompt: "#e1e3e4"
+  input_rule: "#5a6477"
+  response_border: "#bfa3f4"
+  session_label: "#72cce8"
+  session_border: "#5a6477"
+  status_bar_bg: "#333846"
+  status_bar_text: "#e1e3e4"
+  status_bar_strong: "#bfa3f4"
+  status_bar_dim: "#acb1bc"
+  status_bar_good: "#9dd274"
+  status_bar_warn: "#eacb64"
+  status_bar_bad: "#f69c5e"
+  status_bar_critical: "#ff909e"
+  voice_status_bg: "#333846"
+  selection_bg: "#3d4455"
+  completion_menu_bg: "#354157"
+  completion_menu_current_bg: "#3d4455"
+  completion_menu_meta_bg: "#333846"
+  completion_menu_meta_current_bg: "#373c4b"
+
+spinner:
+  waiting_faces: ["(λ)", "(μ)", "(ν)", "(∴)"]
+  thinking_faces: ["(λ)", "(∫)", "(∴)", "(∵)"]
+  thinking_verbs:
+    - reading
+    - checking palette
+    - composing
+    - reasoning
+    - applying colors
+  wings:
+    - ["⟪", "⟫"]
+    - ["‹", "›"]
+
+branding:
+  agent_name: "Hermes Agent"
+  welcome: "Welcome to Hermes Agent! Type your message or /help for commands."
+  goodbye: "Goodbye! ⚕"
+  response_label: " ⚕ Hermes "
+  prompt_symbol: "❯"
+  help_header: "[?] Available Commands"
+
+tool_prefix: "│"

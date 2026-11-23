@@ -1,0 +1,56 @@
+name: sonokai-andromeda
+description: Sonokai Andromeda adapted for agent CLIs
+
+colors:
+  banner_border: "#acaeba"
+  banner_title: "#e1e3e4"
+  banner_accent: "#c1a0ef"
+  banner_dim: "#acaeba"
+  banner_text: "#e1e3e4"
+  ui_accent: "#6dcae8"
+  ui_label: "#77d5f0"
+  ui_ok: "#9ed06c"
+  ui_error: "#fc8da2"
+  ui_warn: "#edc763"
+  prompt: "#e1e3e4"
+  input_rule: "#5a5e7a"
+  response_border: "#c1a0ef"
+  session_label: "#6dcae8"
+  session_border: "#5a5e7a"
+  status_bar_bg: "#333648"
+  status_bar_text: "#e1e3e4"
+  status_bar_strong: "#c1a0ef"
+  status_bar_dim: "#acaeba"
+  status_bar_good: "#9ed06c"
+  status_bar_warn: "#edc763"
+  status_bar_bad: "#f89860"
+  status_bar_critical: "#fc8da2"
+  voice_status_bg: "#333648"
+  selection_bg: "#393e53"
+  completion_menu_bg: "#354157"
+  completion_menu_current_bg: "#393e53"
+  completion_menu_meta_bg: "#333648"
+  completion_menu_meta_current_bg: "#363a4e"
+
+spinner:
+  waiting_faces: ["(λ)", "(μ)", "(ν)", "(∴)"]
+  thinking_faces: ["(λ)", "(∫)", "(∴)", "(∵)"]
+  thinking_verbs:
+    - reading
+    - checking palette
+    - composing
+    - reasoning
+    - applying colors
+  wings:
+    - ["⟪", "⟫"]
+    - ["‹", "›"]
+
+branding:
+  agent_name: "Hermes Agent"
+  welcome: "Welcome to Hermes Agent! Type your message or /help for commands."
+  goodbye: "Goodbye! ⚕"
+  response_label: " ⚕ Hermes "
+  prompt_symbol: "❯"
+  help_header: "[?] Available Commands"
+
+tool_prefix: "│"

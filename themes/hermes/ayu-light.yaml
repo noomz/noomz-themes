@@ -1,0 +1,56 @@
+name: ayu-light
+description: Ayu Light adapted for agent CLIs
+
+colors:
+  banner_border: "#646569"
+  banner_title: "#5c6166"
+  banner_accent: "#8149b9"
+  banner_dim: "#646569"
+  banner_text: "#5c6166"
+  ui_accent: "#116b99"
+  ui_label: "#287159"
+  ui_ok: "#526e00"
+  ui_error: "#c91515"
+  ui_warn: "#855d00"
+  prompt: "#5c6166"
+  input_rule: "#adaeb1"
+  response_border: "#8149b9"
+  session_label: "#116b99"
+  session_border: "#adaeb1"
+  status_bar_bg: "#f8f9fa"
+  status_bar_text: "#5c6166"
+  status_bar_strong: "#8149b9"
+  status_bar_dim: "#646569"
+  status_bar_good: "#526e00"
+  status_bar_warn: "#855d00"
+  status_bar_bad: "#925808"
+  status_bar_critical: "#c91515"
+  voice_status_bg: "#f8f9fa"
+  selection_bg: "#d7e4f6"
+  completion_menu_bg: "#f8f9fa"
+  completion_menu_current_bg: "#d7e4f6"
+  completion_menu_meta_bg: "#f8f9fa"
+  completion_menu_meta_current_bg: "#ebeef0"
+
+spinner:
+  waiting_faces: ["(λ)", "(μ)", "(ν)", "(∴)"]
+  thinking_faces: ["(λ)", "(∫)", "(∴)", "(∵)"]
+  thinking_verbs:
+    - reading
+    - checking palette
+    - composing
+    - reasoning
+    - applying colors
+  wings:
+    - ["⟪", "⟫"]
+    - ["‹", "›"]
+
+branding:
+  agent_name: "Hermes Agent"
+  welcome: "Welcome to Hermes Agent! Type your message or /help for commands."
+  goodbye: "Goodbye! ⚕"
+  response_label: " ⚕ Hermes "
+  prompt_symbol: "❯"
+  help_header: "[?] Available Commands"
+
+tool_prefix: "│"

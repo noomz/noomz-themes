@@ -9,6 +9,9 @@ Currently included for Claude Code, pi.dev, Hermes Agent, and kitty:
 - `kanagawa` (Kanagawa Lotus-inspired light adaptation)
 - `kanagawa-wave` (Kanagawa Wave-inspired dark adaptation)
 - `tokyo-night-day` (TokyoNight Day-inspired adaptation)
+- `tokyo-night-storm` (dark blue Storm palette)
+- `ayu-light` and `ayu-mirage` (light and dark Ayu adaptations)
+- Sonokai: `sonokai` (Default), `sonokai-shusia`, `sonokai-andromeda`, `sonokai-atlantis`, `sonokai-maia`, and `sonokai-espresso` (all five clients)
 - `everforest-light` (Everforest Light Medium; failing roles lightness-repaired to 4.5:1 on `bg0`)
 - `everforest-dark` (Everforest Dark Medium; grey1 `#939f97` lifted to 4.5:1 on `bg0`)
 - `gruvbox-light` (Gruvbox light; gray, green, yellow, aqua lifted to 4.5:1 on `bg0`)
@@ -32,11 +35,16 @@ Dark Catppuccin flavors keep the upstream accents. Dim and comment text uses the
 
 Other repaired ports use the same 0.004-step HLS lightness move as `docs/palette-report.html`. Faded/neutral ramps that were not a failing body, dim, or accent role stay upstream.
 
+For a warm dark theme, try `sonokai-espresso`; for pink accents on plum, try `sonokai-shusia`. Install with `bash scripts/install.sh`, then use `/theme sonokai-espresso` in Claude Code or `/skin sonokai-espresso` in Hermes. In pi, kitty, and the patched Herdr picker, select the same slug.
+
 Palette sources:
+
+- Sonokai: [sainnhe’s six upstream palettes](https://github.com/sainnhe/sonokai/blob/b023c5280b16fe2366f5e779d8d2756b3e5ee9c3/autoload/sonokai.vim) ([MIT license](licenses/sonokai.txt)). The ports keep upstream backgrounds and adjust foreground lightness where needed.
 
 - Modus: https://protesilaos.com/emacs/modus-themes-colors
 - Kanagawa/Kawakawa adaptation: https://github.com/rebelot/kanagawa.nvim
-- Tokyo Night Day: https://github.com/folke/tokyonight.nvim
+- Tokyo Night: https://github.com/folke/tokyonight.nvim ([Storm palette by Folke Lemaitre](https://github.com/folke/tokyonight.nvim/blob/cdc07ac78467a233fd62c493de29a17e0cf2b2b6/extras/kitty/tokyonight_storm.conf))
+- Ayu: [upstream Light and Mirage palettes](https://github.com/ayu-theme/ayu-colors/tree/c6e86054896ef10c69ba899dc11fdad0e004d4d3/themes). These ports adapt the upstream hue seeds and adjust foreground lightness for contrast.
 - Everforest Light Medium: https://github.com/sainnhe/everforest/blob/master/palette.md
 - Gruvbox: https://github.com/morhetz/gruvbox
 - Flexoki: https://stephango.com/flexoki
@@ -69,6 +77,9 @@ Then select one inside Claude Code:
 /theme kanagawa
 /theme kanagawa-wave
 /theme tokyo-night-day
+/theme tokyo-night-storm
+/theme ayu-light
+/theme ayu-mirage
 /theme everforest-light
 /theme everforest-dark
 /theme gruvbox-light
@@ -96,7 +107,7 @@ mkdir -p ~/.pi/agent/themes
 cp themes/pi.dev/*.json ~/.pi/agent/themes/
 ```
 
-Then set `theme` to one theme slug in `~/.pi/agent/settings.json`, for example `modus-operandi`, `kanagawa`, `kanagawa-wave`, `tokyo-night-day`, `everforest-light`, `everforest-dark`, `gruvbox-light`, `gruvbox-dark`, `flexoki-light`, `flexoki-dark`, `primer-light`, `primer-dark`, `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha`, `noomz-rose-pine`, `noomz-rose-pine-moon`, `noomz-rose-pine-dawn`, or `noomz-rose-pine-dawn-contrast`.
+Then set `theme` to one theme slug in `~/.pi/agent/settings.json`, for example `modus-operandi`, `kanagawa`, `kanagawa-wave`, `tokyo-night-day`, `tokyo-night-storm`, `ayu-light`, `ayu-mirage`, `everforest-light`, `everforest-dark`, `gruvbox-light`, `gruvbox-dark`, `flexoki-light`, `flexoki-dark`, `primer-light`, `primer-dark`, `catppuccin-latte`, `catppuccin-frappe`, `catppuccin-macchiato`, `catppuccin-mocha`, `noomz-rose-pine`, `noomz-rose-pine-moon`, `noomz-rose-pine-dawn`, or `noomz-rose-pine-dawn-contrast`.
 
 ### Hermes Agent
 
@@ -113,6 +124,9 @@ Then select one inside Hermes:
 /skin kanagawa
 /skin kanagawa-wave
 /skin tokyo-night-day
+/skin tokyo-night-storm
+/skin ayu-light
+/skin ayu-mirage
 /skin everforest-light
 /skin everforest-dark
 /skin gruvbox-light
@@ -137,6 +151,20 @@ To make it the default, set:
 hermes config set display.skin modus-operandi
 ```
 
+### Herdr
+
+Run `bash scripts/install.sh --herdr-only` to copy the TOML presets to
+`${XDG_CONFIG_HOME:-$HOME/.config}/herdr/themes/` without changing the active theme.
+The full installer also copies them. On the noomz fork with file-theme support,
+reopen Settings → Theme and scroll past the built-ins to preview or apply a preset.
+Stock Herdr 0.9.5 reads custom colors inline, not from a theme directory. To apply one later, merge the preset’s `[theme.custom]`
+keys into that table in your Herdr config; do not add a second table of the same name.
+
+Regenerate the presets with `python3 scripts/emit-herdr-themes.py`. The generator
+skips palettes Herdr already ships: Catppuccin Latte and Mocha, both Gruvbox
+variants, Kanagawa Lotus and Wave, Rosé Pine and Dawn, and Tokyo Night Day.
+Rosé Pine Moon and the higher-contrast Dawn remain separate presets.
+
 ### kitty
 
 Preferred custom theme location:
@@ -152,7 +180,7 @@ Then pick one with kitty's theme kitten:
 kitty +kitten themes primer-dark
 ```
 
-`gruvbox-dark` and `gruvbox-light` are omitted. kitty-themes already ships those names.
+Gruvbox Dark and Light and Ayu Light and Mirage are omitted from the kitty ports. The kitty-themes catalog already ships them.
 
 ## Claude Code validation
 
@@ -227,6 +255,9 @@ Recommended terminal profile background colors:
 | `kanagawa` | `#f2ecbc` |
 | `kanagawa-wave` | `#1f1f28` |
 | `tokyo-night-day` | `#e1e2e7` |
+| `tokyo-night-storm` | `#24283b` |
+| `ayu-light` | `#fcfcfc` |
+| `ayu-mirage` | `#242936` |
 | `everforest-light` | `#fdf6e3` |
 | `catppuccin-latte` | `#eff1f5` |
 | `catppuccin-frappe` | `#303446` |

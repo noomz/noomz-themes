@@ -328,7 +328,59 @@ def emit_new(c):
     print(f'wrote {slug} x3')
 
 
+def emit_storm_and_ayu():
+    # Sources pinned in README. Ayu uses the upstream hue seeds; translucent
+    # editor foregrounds and selections are composited onto opaque surfaces.
+    palettes = [
+        dict(slug='tokyo-night-storm', title='Tokyo Night Storm', base='dark',
+             bg='#24283b', text='#c0caf5', dim='#545c7e', raised='#292e42',
+             hover='#2e3c64', selection='#2e3c64', border='#414868',
+             red='#f7768e', orange='#ff9e64', yellow='#e0af68', green='#9ece6a',
+             cyan='#7dcfff', blue='#7aa2f7', purple='#bb9af7', accent_var='blue'),
+        dict(slug='ayu-light', title='Ayu Light', base='light',
+             bg='#fcfcfc', text='#5c6166', dim='#adaeb1', raised='#f8f9fa',
+             hover='#ebeef0', selection='#d7e4f6', border='#adaeb1',
+             red='#f07171', orange='#f29718', yellow='#eba400', green='#86b300',
+             cyan='#4cbf99', blue='#22a4e6', purple='#a37acc', accent_var='orange'),
+        dict(slug='ayu-mirage', title='Ayu Mirage', base='dark',
+             bg='#242936', text='#cccac2', dim='#6e7c8f', raised='#1f2430',
+             hover='#282e3b', selection='#2b4768', border='#6e7c8f',
+             red='#f28779', orange='#ffa659', yellow='#ffcc66', green='#d5ff80',
+             cyan='#95e6cb', blue='#73d0ff', purple='#dfbfff', accent_var='yellow'),
+    ]
+    for c in palettes:
+        c['info'] = c['raised']
+        c['desc'] = c['title'] + ' adapted for agent CLIs'
+        for role in ('text', 'dim', 'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple'):
+            backgrounds = (c['bg'], c['raised'], c['selection'], c['hover'])
+            worst = min(backgrounds, key=lambda bg: pr.wcag(c[role], bg))
+            if pr.wcag(c[role], worst) < 4.5:
+                c[role], _ = pr.repair_cost(c[role], worst)
+        emit_new(c)
+
+
+def emit_sonokai():
+    palettes = json.loads((ROOT / 'scripts/sonokai-palettes.json').read_text())
+    for style, p in palettes.items():
+        c = dict(slug='sonokai' if style == 'default' else f'sonokai-{style}',
+                 title=f'Sonokai {style.title()}', base='dark', desc=f'Sonokai {style.title()} adapted for agent CLIs',
+                 bg=p['bg0'], raised=p['bg1'], hover=p['bg2'], selection=p['bg3'],
+                 info=p['bg_blue'], border=p['grey_dim'], text=p['fg'], dim=p['grey'],
+                 added_bg=p['bg_green'], removed_bg=p['bg_red'], cyan=p['filled_blue'],
+                 accent_var='red')
+        for key in ('red', 'orange', 'yellow', 'green', 'blue', 'purple'):
+            c[key] = p[key]
+        surfaces = [c[key] for key in ('bg', 'raised', 'hover', 'selection', 'info', 'added_bg', 'removed_bg')]
+        for role in ('text', 'dim', 'red', 'orange', 'yellow', 'green', 'blue', 'cyan', 'purple'):
+            worst = min(surfaces, key=lambda bg: pr.wcag(c[role], bg))
+            if pr.wcag(c[role], worst) < 4.5:
+                c[role], _ = pr.repair_cost(c[role], worst)
+        emit_new(c)
+
+
 def main():
+    emit_sonokai()
+    emit_storm_and_ayu()
     # Existing ports: swap failing role hexes in place.
     for report_key, slug in SHIPPED.items():
         if slug not in EXISTING:

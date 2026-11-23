@@ -1,0 +1,56 @@
+name: ayu-mirage
+description: Ayu Mirage adapted for agent CLIs
+
+colors:
+  banner_border: "#abb3be"
+  banner_title: "#cccac2"
+  banner_accent: "#dfbfff"
+  banner_dim: "#abb3be"
+  banner_text: "#cccac2"
+  ui_accent: "#73d0ff"
+  ui_label: "#95e6cb"
+  ui_ok: "#d5ff80"
+  ui_error: "#f49b8f"
+  ui_warn: "#ffcc66"
+  prompt: "#cccac2"
+  input_rule: "#6e7c8f"
+  response_border: "#dfbfff"
+  session_label: "#73d0ff"
+  session_border: "#6e7c8f"
+  status_bar_bg: "#1f2430"
+  status_bar_text: "#cccac2"
+  status_bar_strong: "#dfbfff"
+  status_bar_dim: "#abb3be"
+  status_bar_good: "#d5ff80"
+  status_bar_warn: "#ffcc66"
+  status_bar_bad: "#ffa659"
+  status_bar_critical: "#f49b8f"
+  voice_status_bg: "#1f2430"
+  selection_bg: "#2b4768"
+  completion_menu_bg: "#1f2430"
+  completion_menu_current_bg: "#2b4768"
+  completion_menu_meta_bg: "#1f2430"
+  completion_menu_meta_current_bg: "#282e3b"
+
+spinner:
+  waiting_faces: ["(λ)", "(μ)", "(ν)", "(∴)"]
+  thinking_faces: ["(λ)", "(∫)", "(∴)", "(∵)"]
+  thinking_verbs:
+    - reading
+    - checking palette
+    - composing
+    - reasoning
+    - applying colors
+  wings:
+    - ["⟪", "⟫"]
+    - ["‹", "›"]
+
+branding:
+  agent_name: "Hermes Agent"
+  welcome: "Welcome to Hermes Agent! Type your message or /help for commands."
+  goodbye: "Goodbye! ⚕"
+  response_label: " ⚕ Hermes "
+  prompt_symbol: "❯"
+  help_header: "[?] Available Commands"
+
+tool_prefix: "│"
