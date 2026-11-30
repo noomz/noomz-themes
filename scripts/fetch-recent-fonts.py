@@ -5,6 +5,8 @@
 # ///
 """Download the programmingfonts.org fonts released after CUTOFF_YEAR for measuring.
 
+EXTRA_FONTS adds fonts the catalogue does not list yet, from their upstream repository.
+
 Nothing is installed. Files land in a gitignored cache that only font-metrics.py
 reads, through --extra-fonts, so the terminal's font list stays as it was.
 
@@ -13,6 +15,8 @@ tested, so the report can say what was left out and why.
 
 The catalogue's webfonts also go in docs/fonts, for the report's previews.
 --webfonts-only refreshes just those from the existing manifest.
+--extras-only refetches the EXTRA_FONTS rows into the existing manifest, leaving the
+catalogue rows and commit as they are.
 
 Run with: uv run scripts/fetch-recent-fonts.py
 """
@@ -93,6 +97,69 @@ CASKS: dict[str, tuple[str, str | None]] = {
     "sono": ("font-sono", None),
     "twilio-sans-mono": ("font-twilio-sans-mono", None),
 }
+
+# Fonts the catalogue does not list yet, read from the upstream repository at a pinned
+# commit. `fonts` and `webfonts` select files by repo path, and every file must match that
+# commit's git blob hash. Bump `version` and `commit` together. An entry the catalogue
+# starts listing is skipped with a note, so the catalogue row takes over.
+EXTRA_FONTS: dict[str, dict[str, Any]] = {
+    "varcoda-mono": {
+        "name": "Varcoda Mono", "year": 2026, "license": "SIL OFL",
+        "author": "The Varcoda Mono Project Authors",
+        "website": "https://github.com/solomonabraham/Varcoda-Mono",
+        "repo": "solomonabraham/Varcoda-Mono", "version": "1.7.0",
+        "commit": "0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198",
+        "fonts": r"fonts/ttf/[\w-]+\.ttf", "webfonts": r"fonts/webfonts/[\w-]+\.woff2",
+    },
+}
+WEBFONT_NAME = re.compile(r"[A-Za-z0-9][\w-]*\.woff2")
+
+# Fonts whose catalogue webfont is not served beside the report, because its licence does not
+# allow it. Checked 2026-11-30 against each file's embedded licence and the upstream licence;
+# see .planning/STATE-font-licences.md. The fonts are still measured from the cached release.
+WITHHELD: dict[str, str] = {
+    "atkinson-hyperlegible": 'the file\'s licence grants use "without derivatives or alteration" '
+                             "and no right to redistribute",
+    "courier-ibm-dotted": "IBM's Courier grant covers copies, not modified versions, and this is modified",
+    "courier-ibm-slashed": "IBM's Courier grant covers copies, not modified versions, and this is modified",
+    "hack-ligatured": "relicenses OFL Fira Code glyphs under GPL-3.0, which the OFL does not allow",
+    "intel-one-mono": "a subset (684 of 1,043 glyphs) that keeps the Reserved Font Name 'Intel'",
+    "mona-sans-mono": "a pre-release build (768 glyphs; the release has 806) under the Reserved Font "
+                      "Name 'Mona', which cannot be shown unmodified",
+    "monofoki": "version 3.0 is no longer published upstream, so the file cannot be shown "
+                "unmodified, and 'Monofoki' is a Reserved Font Name",
+    "sligoil": "a rebuilt subset (457 of 891 glyphs) that keeps the Reserved Font Name 'Sligoil'",
+}
+
+# The licence notice's line for a served font whose file carries no copyright line, or whose
+# upstream licence differs from the catalogue's label: (licence, copyright). Each line is read
+# from the upstream licence file named after it.
+_MONASPACE = ("OFL", 'Copyright (c) 2023, GitHub https://github.com/githubnext/monaspace, with Reserved '
+              'Font Name "Monaspace", including subfamilies "Argon", "Neon", "Xenon", "Radon" and '
+              '"Krypton"')  # githubnext/monaspace LICENSE
+_TERMINUS = ("OFL", 'Copyright (C) 2020 Dimitar Toshkov Zhekov, with Reserved Font Name "Terminus '
+             'Font"')  # consoleet-terminus-4.49.1/OFL.txt
+NOTICE: dict[str, tuple[str, str]] = {
+    "audio-link": ("public domain", 'llealloo; the font file states "Public Domain"'),
+    "drafting": ("OFL", "Copyright 2021 The Drafting Mono Project Authors "
+                        "(https://github.com/indestructible-type/Drafting)"),  # OFL.txt
+    "geist": ("OFL", "Copyright (c) 2023 Vercel, in collaboration with basement.studio"),  # LICENSE.txt
+    "miracode": ("OFL", "Copyright (c) 2022, Idrees Hassan (https://github.com/IdreesInc/Monocraft)"),
+    "monaspace-argon": _MONASPACE, "monaspace-krypton": _MONASPACE, "monaspace-neon": _MONASPACE,
+    "monaspace-radon": _MONASPACE, "monaspace-xenon": _MONASPACE,
+    "monocraft": ("OFL", "Copyright (c) 2022, Idrees Hassan (https://github.com/IdreesInc/Monocraft)"),
+    "nordwand-mono": ("MIT", "Copyright (c) 2026 Tanguy VIVIER"),  # tywr/Nordwand-Mono LICENSE.txt
+    "oxproto": ("OFL", "Copyright (c) 2026, 0xType Project Authors (https://github.com/0xType)"),
+    "serious-shanns": ("MIT", "Original work Copyright (c) 2018 Shannon Miwa; modified work Copyright "
+                              "(c) 2019 dtinth; modified work Copyright (c) 2023-2024 Kyle Beechly"),
+    "terminus-consoleet": _TERMINUS, "terminus-consoleet-smooth": _TERMINUS,
+    "twilio-sans-mono": ("OFL", "© 2021, Sharp Type Co. (Sharp Type Corporation), with Reserved Font "
+                                "Names Twilio Sans Mono and its styles"),  # LICENSE.txt
+}
+LICENCE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "licences")
+LICENCE_TEXTS = {"OFL": ("SIL Open Font License 1.1", "OFL-1.1.txt"), "MIT": ("MIT License", "MIT.txt"),
+                 "public domain": ("Public domain", None)}
+NOTICE_FILE = "fonts/LICENSES.txt"
 
 FONT_FILE = re.compile(r"\.(ttf|ttc|otf|otc)$", re.I)
 TRUETYPE_FILE = re.compile(r"\.(ttf|ttc)$", re.I)
@@ -279,13 +346,74 @@ def git_blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def webfont_shas(commit: str) -> dict[str, str]:
-    """Repo path -> git blob sha of every file in the catalogue at `commit`."""
+def repo_shas(repo: str, commit: str) -> dict[str, str]:
+    """Repo path -> git blob sha of every file in a GitHub repo at `commit`."""
     tree = json.loads(read_url(
-        f"https://api.github.com/repos/braver/programmingfonts/git/trees/{commit}?recursive=1"))
+        f"https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"))
     if tree["truncated"]:
-        raise SystemExit(f"catalogue tree at {commit} came back truncated")
+        raise SystemExit(f"{repo} tree at {commit} came back truncated")
     return {entry["path"]: entry["sha"] for entry in tree["tree"] if entry["type"] == "blob"}
+
+
+def upstream_raw(row: dict[str, Any]) -> str:
+    return f"https://raw.githubusercontent.com/{row['repo']}/{row['commit']}"
+
+
+def read_pinned(url: str, expected: str) -> bytes:
+    data = read_url(url)
+    if git_blob_sha(data) != expected:
+        raise ValueError(f"download does not match its pinned commit: {url}")
+    return data
+
+
+def fetch_extra(key: str, entry: dict[str, Any], cache: str) -> dict[str, Any]:
+    """One EXTRA_FONTS row: the release's TrueType files for measuring, and its webfonts'
+    weight, style and blob sha for serve_webfonts."""
+    row: dict[str, Any] = {
+        "key": key, "name": entry["name"], "year": entry["year"], "license": entry["license"],
+        "author": entry["author"], "website": entry["website"], "extra": True,
+        "repo": entry["repo"], "commit": entry["commit"], "version": entry["version"],
+        "webfont_faces": [], "source": "none", "files": [], "status": "fetched",
+    }
+    target = os.path.join(cache, key)
+    if os.path.isdir(target):
+        shutil.rmtree(target)
+    os.makedirs(target)
+    try:
+        shas = repo_shas(entry["repo"], entry["commit"])
+        raw = upstream_raw(row)
+        for path in sorted(path for path in shas if re.fullmatch(entry["fonts"], path)):
+            name = os.path.basename(path)
+            with open(os.path.join(target, name), "wb") as out:
+                out.write(read_pinned(f"{raw}/{path}", shas[path]))
+            row["files"].append(name)
+        if not row["files"]:
+            raise ValueError(f"no file in {entry['repo']} matches {entry['fonts']}")
+        row["static_instances"] = write_static_instances(target, row["files"])
+        for path in sorted(path for path in shas if re.fullmatch(entry["webfonts"], path)):
+            font = TTFont(io.BytesIO(read_pinned(f"{raw}/{path}", shas[path])))
+            row["webfont_faces"].append({
+                "weight": str(font["OS/2"].usWeightClass),
+                "style": "italic" if font["OS/2"].fsSelection & 1 else "normal",
+                "url": f"{raw}/{path}", "sha": shas[path]})
+            font.close()
+        row["source"] = "upstream"
+    except Exception as error:
+        row["status"] = f"failed: {error}"
+    return row
+
+
+def fetch_extras(catalogue: dict[str, Any], cache: str, workers: int) -> list[dict[str, Any]]:
+    listed = set(catalogue) | {entry["name"].lower() for entry in catalogue.values()}
+    wanted = []
+    for key, entry in EXTRA_FONTS.items():
+        if key in listed or entry["name"].lower() in listed:
+            print(f"  {key}: the catalogue lists it now, drop it from EXTRA_FONTS")
+        else:
+            wanted.append((key, entry))
+    os.makedirs(cache, exist_ok=True)
+    with ThreadPoolExecutor(workers) as pool:
+        return list(pool.map(lambda item: fetch_extra(item[0], item[1], cache), wanted))
 
 
 def webfont_problem(data: bytes, relative: str) -> str:
@@ -304,24 +432,43 @@ def webfont_problem(data: bytes, relative: str) -> str:
     return ""
 
 
-def serve_webfont(face: dict[str, str], commit: str, shas: dict[str, str]) -> str | None:
-    """Put one webfont beside the report, as it is in the catalogue at `commit`.
+def face_origin(face: dict[str, str], row: dict[str, Any], commit: str,
+                shas: dict[str, str]) -> tuple[str, str, str] | str:
+    """(path beside the report, download url, expected blob sha), or why it is not served.
+
+    A catalogue face is checked against the catalogue at `commit`; an EXTRA_FONTS face
+    against its own repo at the commit its row records.
+    """
+    if row.get("extra"):
+        prefix = upstream_raw(row) + "/"
+        name = face["url"].rsplit("/", 1)[-1]
+        if not (face["url"].startswith(prefix) and WEBFONT_NAME.fullmatch(name)
+                and CATALOGUE_KEY.fullmatch(row["key"]) and face.get("sha")):
+            return f"unexpected url: {face['url']}"
+        return f"fonts/{row['key']}/{name}", face["url"], face["sha"]
+    match = WEBFONT_URL.fullmatch(face["url"])
+    if not match:
+        return f"unexpected url: {face['url']}"
+    relative = f"fonts/{match.group(1)}"
+    repo_path = f"fonts/resources/{match.group(1)}"
+    expected = shas.get(repo_path)
+    if not expected:
+        return f"not in the catalogue at {commit[:12]}: {relative}"
+    return relative, f"{RAW}/{commit}/{repo_path}", expected
+
+
+def serve_webfont(face: dict[str, str], origin: tuple[str, str, str] | str) -> str | None:
+    """Put one webfont beside the report, as it is at the commit `origin` was read from.
 
     A file already on disk is reused only when its blob sha matches that commit's, so a
     font the catalogue replaced, or a corrupt file, is downloaded again.
     `file` is set only if the font is on disk.
     """
     face.pop("file", None)
-    match = WEBFONT_URL.fullmatch(face["url"])
-    if not match:
-        print(f"  not served, unexpected url: {face['url']}")
+    if isinstance(origin, str):
+        print(f"  not served, {origin}")
         return None
-    relative = f"fonts/{match.group(1)}"
-    repo_path = f"fonts/resources/{match.group(1)}"
-    expected = shas.get(repo_path)
-    if not expected:
-        print(f"  not served, not in the catalogue at {commit[:12]}: {relative}")
-        return None
+    relative, url, expected = origin
     path = os.path.join(REPORT_DIR, relative)
     if os.path.exists(path):
         with open(path, "rb") as handle:
@@ -331,12 +478,12 @@ def serve_webfont(face: dict[str, str], commit: str, shas: dict[str, str]) -> st
             return relative
         os.remove(path)
     try:
-        data = read_url(f"{RAW}/{commit}/{repo_path}")
+        data = read_url(url)
     except Exception as error:
         print(f"  not served, {relative}: {error}")
         return None
     if git_blob_sha(data) != expected:
-        print(f"  not served, download does not match the catalogue: {relative}")
+        print(f"  not served, download does not match its pinned commit: {relative}")
         return None
     problem = webfont_problem(data, relative)
     if problem:
@@ -350,21 +497,88 @@ def serve_webfont(face: dict[str, str], commit: str, shas: dict[str, str]) -> st
     return relative
 
 
+def notice_entry(row: dict[str, Any]) -> tuple[str, str]:
+    """(licence, copyright line) of a served font, from NOTICE or from its first served file."""
+    if row["key"] in NOTICE:
+        return NOTICE[row["key"]]
+    first = next(face["file"] for face in row["webfont_faces"] if face.get("file"))
+    font = TTFont(os.path.join(REPORT_DIR, first), lazy=True)
+    copyright = " ".join((font["name"].getDebugName(0) or "").split())
+    text = font["name"].getDebugName(13) or ""
+    font.close()
+    if "MIT License" in text or "Permission is hereby granted" in text:
+        licence = "MIT"
+    elif "Open Font License" in text or "OFL" in text:
+        licence = "OFL"
+    else:
+        licence = {"SIL OFL": "OFL", "MIT": "MIT"}.get(row.get("license") or "", "")
+    if not copyright or licence not in LICENCE_TEXTS:
+        raise SystemExit(f"{row['key']}: no copyright line or unknown licence in {first}; "
+                         f"check its licence and add it to NOTICE or WITHHELD")
+    return licence, copyright
+
+
+def write_notices(rows: list[dict[str, Any]]) -> str:
+    """The copyright and licence of every served font, beside the fonts, as the OFL and MIT
+    require of each copy, and the fonts withheld with the reason. Returns its report path."""
+    entries, used = [], set()
+    for row in rows:
+        files = sorted(face["file"] for face in row["webfont_faces"] if face.get("file"))
+        if not files:
+            continue
+        licence, copyright = notice_entry(row)
+        used.add(licence)
+        entries.append(f"{row['name']}\n  files: {', '.join(files)}\n"
+                       f"  source: {row.get('website') or ''}\n"
+                       f"  licence: {LICENCE_TEXTS[licence][0]}\n  {copyright}\n")
+    parts = ["Fonts served with the noomz-themes font report, for its previews only. Each file "
+             "is served as\nprogrammingfonts.org distributes it (Varcoda Mono: as its upstream "
+             "repository does), unchanged\nby this report. Several are that site's subsets of the "
+             "full release. Each is under its own\nlicence, given below; none declares a Reserved "
+             "Font Name that a modified copy would break.\n", *entries]
+    withheld = [f"  {row['name']}: {row['webfont_withheld']}" for row in rows
+                if row.get("webfont_withheld")]
+    if withheld:
+        parts.append("Not served, for licence reasons (measured from the release, never "
+                     "redistributed):\n" + "\n".join(withheld) + "\n")
+    for licence in ("OFL", "MIT"):
+        if licence in used:
+            title, name = LICENCE_TEXTS[licence]
+            with open(os.path.join(LICENCE_DIR, name)) as handle:
+                parts.append(f"{'=' * 70}\n{title}, for every font above marked so, with the "
+                             f"copyright line given there\n{'=' * 70}\n{handle.read()}")
+    with open(os.path.join(REPORT_DIR, NOTICE_FILE), "w") as handle:
+        handle.write("\n".join(parts))
+    return NOTICE_FILE
+
+
 def serve_webfonts(rows: list[dict[str, Any]], workers: int, commit: str) -> None:
-    faces = [face for row in rows for face in row["webfont_faces"]]
-    shas = webfont_shas(commit)
+    for row in rows:
+        row.pop("webfont_withheld", None)
+        if row["key"] in WITHHELD:
+            row["webfont_withheld"] = WITHHELD[row["key"]]
+            for face in row["webfont_faces"]:
+                face.pop("file", None)
+    faces = [(face, row) for row in rows for face in row["webfont_faces"]
+             if not row.get("webfont_withheld")]
+    shas = repo_shas("braver/programmingfonts", commit)
     with ThreadPoolExecutor(workers) as pool:
-        served = {relative for relative in pool.map(lambda face: serve_webfont(face, commit, shas), faces)
+        served = {relative for relative in pool.map(
+            lambda item: serve_webfont(item[0], face_origin(item[0], item[1], commit, shas)), faces)
                   if relative}
-    # Whatever no face claims would still be published: a crashed run's .part, a dropped font.
+    served.add(write_notices(rows))
+    # Whatever no face claims would still be published: a crashed run's .part, a dropped or
+    # withheld font, and the folders they leave empty.
     size = 0
-    for root, _dirs, names in os.walk(os.path.join(REPORT_DIR, "fonts")):
+    for root, _dirs, names in os.walk(os.path.join(REPORT_DIR, "fonts"), topdown=False):
         for name in names:
             path = os.path.join(root, name)
             if os.path.relpath(path, REPORT_DIR) in served:
                 size += os.path.getsize(path)
             else:
                 os.remove(path)
+        if root != os.path.join(REPORT_DIR, "fonts") and not os.listdir(root):
+            os.rmdir(root)
     print(f"served {len(served)} of {len(faces)} webfonts, {size / 2 ** 20:.2f} MiB")
 
 
@@ -406,6 +620,9 @@ def fetch_manifest(args: argparse.Namespace) -> dict[str, Any]:
             lambda item: fetch_one(item[0], item[1], faces.get(item[0], []), args.cache,
                                    args.prefer, version_cache),
             selected))
+    # A --prefer webfont run sizes the catalogue webfonts' bias, which extras do not have.
+    if args.prefer == "cask":
+        rows += fetch_extras(catalogue, args.cache, args.workers)
 
     for row in rows:
         print(f"{row['year']} {row['key']:<28} {row['source']:<8} {len(row['files']):>4} "
@@ -428,12 +645,22 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=6)
     parser.add_argument("--webfonts-only", action="store_true",
                         help="refresh docs/fonts from the existing manifest, measuring nothing")
+    parser.add_argument("--extras-only", action="store_true",
+                        help="refetch only the EXTRA_FONTS rows into the existing manifest")
     args = parser.parse_args()
 
-    if args.webfonts_only:
+    if args.webfonts_only or args.extras_only:
         with open(args.manifest) as handle:
             manifest = json.load(handle)
-    else:
+    if args.extras_only:
+        commit = manifest["catalogue"]["repo_commit"]
+        catalogue = json.loads(read_url(f"{RAW}/{commit}/fonts.json"))
+        extras = fetch_extras(catalogue, args.cache, args.workers)
+        for row in extras:
+            print(f"{row['year']} {row['key']:<28} {row['source']:<8} {len(row['files']):>4} "
+                  f"{row['status'] if row['status'] != 'fetched' else ''}")
+        manifest["fonts"] = [row for row in manifest["fonts"] if not row.get("extra")] + extras
+    elif not args.webfonts_only:
         manifest = fetch_manifest(args)
     # A --prefer webfont run only sizes a bias. The report never reads its manifest.
     if args.prefer == "cask":

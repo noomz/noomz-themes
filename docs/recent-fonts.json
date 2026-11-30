@@ -159,30 +159,27 @@
    "status": "fetched",
    "webfont_faces": [
     {
-     "file": "fonts/hack-ligatured/hack-ligatured.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/hack-ligatured/hack-ligatured.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/hack-ligatured/hack-ligatured-bold.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/hack-ligatured/hack-ligatured-bold.woff2",
      "weight": "bold"
     },
     {
-     "file": "fonts/hack-ligatured/hack-ligatured-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/hack-ligatured/hack-ligatured-italic.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/hack-ligatured/hack-ligatured-bold-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/hack-ligatured/hack-ligatured-bold-italic.woff2",
      "weight": "bold"
     }
    ],
+   "webfont_withheld": "relicenses OFL Fira Code glyphs under GPL-3.0, which the OFL does not allow",
    "website": "https://github.com/gaplo917/Ligatured-Hack",
    "year": 2020
   },
@@ -475,30 +472,27 @@
    "status": "fetched",
    "webfont_faces": [
     {
-     "file": "fonts/courier-ibm-dotted/courier-ibm-dotted.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-dotted/courier-ibm-dotted.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/courier-ibm-dotted/courier-ibm-dotted-bold.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-dotted/courier-ibm-dotted-bold.woff2",
      "weight": "bold"
     },
     {
-     "file": "fonts/courier-ibm-dotted/courier-ibm-dotted-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-dotted/courier-ibm-dotted-italic.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/courier-ibm-dotted/courier-ibm-dotted-bold-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-dotted/courier-ibm-dotted-bold-italic.woff2",
      "weight": "bold"
     }
    ],
+   "webfont_withheld": "IBM's Courier grant covers copies, not modified versions, and this is modified",
    "website": "https://github.com/dse/font-og-courier",
    "year": 2021
   },
@@ -517,30 +511,27 @@
    "status": "fetched",
    "webfont_faces": [
     {
-     "file": "fonts/courier-ibm-slashed/courier-ibm-slashed.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-slashed/courier-ibm-slashed.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/courier-ibm-slashed/courier-ibm-slashed-bold.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-slashed/courier-ibm-slashed-bold.woff2",
      "weight": "bold"
     },
     {
-     "file": "fonts/courier-ibm-slashed/courier-ibm-slashed-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-slashed/courier-ibm-slashed-italic.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/courier-ibm-slashed/courier-ibm-slashed-bold-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/courier-ibm-slashed/courier-ibm-slashed-bold-italic.woff2",
      "weight": "bold"
     }
    ],
+   "webfont_withheld": "IBM's Courier grant covers copies, not modified versions, and this is modified",
    "website": "https://github.com/dse/font-og-courier",
    "year": 2021
   },
@@ -601,30 +592,27 @@
    "status": "fetched",
    "webfont_faces": [
     {
-     "file": "fonts/monofoki/monofoki.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/monofoki/monofoki.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/monofoki/monofoki-bold.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/monofoki/monofoki-bold.woff2",
      "weight": "bold"
     },
     {
-     "file": "fonts/monofoki/monofoki-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/monofoki/monofoki-italic.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/monofoki/monofoki-bold-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/monofoki/monofoki-bold-italic.woff2",
      "weight": "bold"
     }
    ],
+   "webfont_withheld": "version 3.0 is no longer published upstream, so the file cannot be shown unmodified, and 'Monofoki' is a Reserved Font Name",
    "website": "https://github.com/datMaffin/monofoki",
    "year": 2021
   },
@@ -970,12 +958,12 @@
    "status": "fetched",
    "webfont_faces": [
     {
-     "file": "fonts/sligoil/sligoil.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/sligoil/sligoil.woff2",
      "weight": "normal"
     }
    ],
+   "webfont_withheld": "a rebuilt subset (457 of 891 glyphs) that keeps the Reserved Font Name 'Sligoil'",
    "website": "https://velvetyne.fr/fonts/sligoil/",
    "year": 2022
   },
@@ -1138,24 +1126,22 @@
    "version": "1.4.0",
    "webfont_faces": [
     {
-     "file": "fonts/intel-one-mono/intel-one-mono.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/intel-one-mono/intel-one-mono.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/intel-one-mono/intel-one-mono-bold.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/intel-one-mono/intel-one-mono-bold.woff2",
      "weight": "bold"
     },
     {
-     "file": "fonts/intel-one-mono/intel-one-mono-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/intel-one-mono/intel-one-mono-italic.woff2",
      "weight": "normal"
     }
    ],
+   "webfont_withheld": "a subset (684 of 1,043 glyphs) that keeps the Reserved Font Name 'Intel'",
    "website": "https://github.com/intel/intel-one-mono",
    "year": 2023
   },
@@ -1985,30 +1971,27 @@
    "version": "latest",
    "webfont_faces": [
     {
-     "file": "fonts/atkinson-hyperlegible/atkinson-hyperlegible.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/atkinson-hyperlegible/atkinson-hyperlegible.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/atkinson-hyperlegible/atkinson-hyperlegible-bold.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/atkinson-hyperlegible/atkinson-hyperlegible-bold.woff2",
      "weight": "bold"
     },
     {
-     "file": "fonts/atkinson-hyperlegible/atkinson-hyperlegible-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/atkinson-hyperlegible/atkinson-hyperlegible-italic.woff2",
      "weight": "normal"
     },
     {
-     "file": "fonts/atkinson-hyperlegible/atkinson-hyperlegible-bold-italic.woff2",
      "style": "italic",
      "url": "https://www.programmingfonts.org/fonts/resources/atkinson-hyperlegible/atkinson-hyperlegible-bold-italic.woff2",
      "weight": "bold"
     }
    ],
+   "webfont_withheld": "the file's licence grants use \"without derivatives or alteration\" and no right to redistribute",
    "website": "https://www.brailleinstitute.org/freefont/",
    "year": 2025
   },
@@ -2235,12 +2218,12 @@
    "version": "2.0.27",
    "webfont_faces": [
     {
-     "file": "fonts/mona-sans-mono/mona-sans-mono.woff2",
      "style": "normal",
      "url": "https://www.programmingfonts.org/fonts/resources/mona-sans-mono/mona-sans-mono.woff2",
      "weight": "normal"
     }
    ],
+   "webfont_withheld": "a pre-release build (768 glyphs; the release has 806) under the Reserved Font Name 'Mona', which cannot be shown unmodified",
    "website": "https://github.com/github/mona-sans",
    "year": 2025
   },
@@ -2551,6 +2534,105 @@
     }
    ],
    "website": "https://sgmonda.com/sergamon",
+   "year": 2026
+  },
+  {
+   "author": "The Varcoda Mono Project Authors",
+   "commit": "0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198",
+   "extra": true,
+   "files": [
+    "VarcodaMono-Bold.ttf",
+    "VarcodaMono-BoldItalic.ttf",
+    "VarcodaMono-Italic.ttf",
+    "VarcodaMono-Light.ttf",
+    "VarcodaMono-LightItalic.ttf",
+    "VarcodaMono-Medium.ttf",
+    "VarcodaMono-MediumItalic.ttf",
+    "VarcodaMono-Regular.ttf",
+    "VarcodaMono-SemiBold.ttf",
+    "VarcodaMono-SemiBoldItalic.ttf"
+   ],
+   "key": "varcoda-mono",
+   "license": "SIL OFL",
+   "name": "Varcoda Mono",
+   "repo": "solomonabraham/Varcoda-Mono",
+   "source": "upstream",
+   "static_instances": [],
+   "status": "fetched",
+   "version": "1.7.0",
+   "webfont_faces": [
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-Bold.woff2",
+     "sha": "9002bee76086333b37ee9aa0b6e235f55af188f9",
+     "style": "normal",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-Bold.woff2",
+     "weight": "700"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-BoldItalic.woff2",
+     "sha": "8170db7ae4d4c82a6bd9bf4b62776afc7e0d0357",
+     "style": "italic",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-BoldItalic.woff2",
+     "weight": "700"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-Italic.woff2",
+     "sha": "7ca74b02e7bfdfb725c0657333bbe85a70361e64",
+     "style": "italic",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-Italic.woff2",
+     "weight": "400"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-Light.woff2",
+     "sha": "6b1ea3588ae5018ab0b125a288af5c2e8a1fc196",
+     "style": "normal",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-Light.woff2",
+     "weight": "300"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-LightItalic.woff2",
+     "sha": "67a14704814a2c600f63432528252e0b714d59e7",
+     "style": "italic",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-LightItalic.woff2",
+     "weight": "300"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-Medium.woff2",
+     "sha": "ce143977ad0bbd47ecf8e5cbd26ecbf12c124dae",
+     "style": "normal",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-Medium.woff2",
+     "weight": "500"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-MediumItalic.woff2",
+     "sha": "8d0bf3e9d5d6fede5a848855176f856bfc098b52",
+     "style": "italic",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-MediumItalic.woff2",
+     "weight": "500"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-Regular.woff2",
+     "sha": "58397f8301f86e2316afd3d9fdb4a1ca987cda9e",
+     "style": "normal",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-Regular.woff2",
+     "weight": "400"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-SemiBold.woff2",
+     "sha": "df2a05de5fe02dc3b004e743e0f289e187f4d45d",
+     "style": "normal",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-SemiBold.woff2",
+     "weight": "600"
+    },
+    {
+     "file": "fonts/varcoda-mono/VarcodaMono-SemiBoldItalic.woff2",
+     "sha": "61ef6fcdd40f8491c334ed0d516536da8426562a",
+     "style": "italic",
+     "url": "https://raw.githubusercontent.com/solomonabraham/Varcoda-Mono/0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198/fonts/webfonts/VarcodaMono-SemiBoldItalic.woff2",
+     "weight": "600"
+    }
+   ],
+   "website": "https://github.com/solomonabraham/Varcoda-Mono",
    "year": 2026
   }
  ]

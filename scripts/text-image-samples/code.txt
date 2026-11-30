@@ -1,0 +1,64 @@
+def fetch_one(key: str, entry: dict[str, Any], faces: list[dict[str, str]], cach
+              prefer: str, version_cache: dict[str, tuple[str, str]]) -> dict[st
+    row: dict[str, Any] = {
+        "key": key, "name": entry["name"], "year": entry["year"], "license": ent
+        "author": entry.get("author"), "website": entry.get("website"),
+        "webfont_faces": faces, "source": "none", "files": [], "status": "fetche
+    }
+    if entry.get("license") == "commercial":
+        row["webfont_faces"] = []
+        row["status"] = "skipped: commercial licence, no free file to measure"
+        return row
+    target = os.path.join(cache, key)
+    if os.path.isdir(target):
+        shutil.rmtree(target)
+    os.makedirs(target)
+    cask = CASKS.get(key) if prefer == "cask" else None
+    cask_error = None
+    if cask:
+        token, pattern = cask
+        try:
+            archive, version = fetch_cask_archive(token, version_cache)
+            row["files"] = write_cask_files(archive, pattern, target)
+            if row["files"]:
+                row["static_instances"] = write_static_instances(target, row["fi
+                row.update(source="cask", cask=token, version=version)
+                return row
+            cask_error = f"{token} held no matching font file"
+        except (subprocess.CalledProcessError, OSError, zipfile.BadZipFile) as e
+            cask_error = f"{token}: {error}"
+    if not faces:
+        row["status"] = f"failed: {cask_error or 'no webfont listed in the catal
+        return row
+    try:
+        row["files"] = write_webfont_files(faces, target)
+        row["source"] = "webfont"
+        if cask_error:
+            row["note"] = f"cask unavailable, used webfont ({cask_error})"
+    except Exception as error:
+        row["status"] = f"failed: {error}"
+    return row
+
+
+def git_blob_sha(data: bytes) -> str:
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def repo_shas(repo: str, commit: str) -> dict[str, str]:
+    """Repo path -> git blob sha of every file in a GitHub repo at `commit`."""
+    tree = json.loads(read_url(
+        f"https://api.github.com/repos/{repo}/git/trees/{commit}?recursive=1"))
+    if tree["truncated"]:
+        raise SystemExit(f"{repo} tree at {commit} came back truncated")
+    return {entry["path"]: entry["sha"] for entry in tree["tree"] if entry["type
+
+
+def upstream_raw(row: dict[str, Any]) -> str:
+    return f"https://raw.githubusercontent.com/{row['repo']}/{row['commit']}"
+
+
+def read_pinned(url: str, expected: str) -> bytes:
+    data = read_url(url)
+    if git_blob_sha(data) != expected:
+        raise ValueError(f"download does not match its pinned commit: {url}")
+    return data

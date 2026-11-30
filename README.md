@@ -340,9 +340,13 @@ python3 scripts/font-metrics.py --extra-fonts .cache/recent-fonts
 python3 scripts/font-report.py
 ```
 
-A fresh clone has the report but not the fonts, so run `uv run scripts/fetch-recent-fonts.py --webfonts-only` to get the previews. It works from the tracked manifest and measures nothing. Each file comes from the catalogue commit the manifest records, and a file already in `docs/fonts` is kept only while its git blob hash matches that commit and it parses as a WOFF2 font. Files over 2.5 MiB are left out so the published site fits artifact-host's 32 MiB limit, so publish the reports and `fonts/` rather than all of `docs/`, whose JSON would push it over.
+A fresh clone has the report but not the fonts, so run `uv run scripts/fetch-recent-fonts.py --webfonts-only` to get the previews. It works from the tracked manifest and measures nothing. Each file comes from the catalogue commit the manifest records (or, for a hand-added font, from its repository's pinned commit), and a file already in `docs/fonts` is kept only while its git blob hash matches that commit and it parses as a WOFF2 font. Files over 2.5 MiB are left out so the published site fits artifact-host's 32 MiB limit, so publish the reports and `fonts/` rather than all of `docs/`, whose JSON would push it over.
 
-The Homebrew cask supplies the full release where one exists, and the catalogue's webfont is the fallback. Commercial fonts are listed but not downloaded. `docs/recent-fonts.json` records the catalogue commit and the outcome for every selected font.
+The Homebrew cask supplies the full release where one exists, and the catalogue's webfont is the fallback. Commercial fonts are listed but not downloaded.
+
+Only fonts whose licence allows it are served beside the report. `WITHHELD` in `scripts/fetch-recent-fonts.py` lists the 8 that are measured but not served, each with its reason: no redistribution grant, a modified copy where the grant covers only copies, or a subset or unverifiable build that keeps a Reserved Font Name. The fetch writes `docs/fonts/LICENSES.txt` with every served font's copyright line and licence, plus the full OFL and MIT texts from `scripts/licences/`. It stops with an error if a served file has no copyright line or an unrecognised licence. Then the font needs a `NOTICE` entry, read from its upstream licence file, or a `WITHHELD` entry. `docs/recent-fonts.json` records the catalogue commit and the outcome for every selected font.
+
+A font the catalogue does not list yet goes in `EXTRA_FONTS` in `scripts/fetch-recent-fonts.py`: its upstream GitHub repository, pinned to a commit, with path patterns for the TrueType files to measure and the WOFF2 files to preview. Every file must match that commit's git blob hash. `uv run scripts/fetch-recent-fonts.py --extras-only` refetches just those rows into the existing manifest and leaves the catalogue rows alone; then re-run the two font scripts. A full fetch includes them too, and skips one once the catalogue lists it. Varcoda Mono 1.7.0 is tested this way.
 
 A variable file measures at its default instance only, so a family installed only as variable files would show one weight. `font-metrics.py` writes each named instance of such a family to the gitignored `.cache/variable-instances/` and measures those too, the way `fetch-recent-fonts.py` already does for downloads.
 
@@ -353,6 +357,26 @@ uv run scripts/fetch-recent-fonts.py --prefer webfont --cache "$DIR/cache" --man
 python3 scripts/font-metrics.py --extra-fonts "$DIR/cache" --out "$DIR/font-metrics.json" --inventory "$DIR/font-inventory.json"
 python3 scripts/font-report.py --write-control "$DIR"
 ```
+
+### Text-image statistics
+
+Two leaderboard columns, in the *text-image statistics* group, are measured on a rendered page instead of on glyphs. `scripts/text_image.py` sets 80 columns of code and a prose passage at 13 px on a 2x display, at the font's own line height, and analyses the central 512 px square:
+
+- **Stripe peak**: the first peak of the horizontal autocorrelation (Wilkins, Smith & Penacchio 2020, *Vision* 4(1):18). It is higher when vertical strokes repeat more evenly, and in their prose studies such text was read more slowly.
+- **1/f residual**: how far the contrast-sensitivity-weighted Fourier spectrum departs from the 1/f cone of natural scenes (Penacchio & Wilkins 2015, *Vision Research* 108:1-7, the circular-cone variant, Table 1 column E). In their studies a larger departure went with more discomfort and with less-preferred text settings.
+
+Both were calibrated on prose read by students, not on code. Neither measures eye strain, and neither feeds a ranking. `scripts/validate-text-image.py` renders the paper's Table 1 fonts that ship with macOS the way the paper set them and checks the rank order against its values. It writes `docs/text-image-validation.json`. A column whose check fails, or was run for another algorithm version, is marked in its header, and its named view is withheld. On this machine the stripe peak replicates (rho 0.929 against a 0.894 class-only baseline) and the 1/f residual does not (rho -0.518).
+
+To add the columns to existing measurements without re-measuring anything else:
+
+```sh
+python3 scripts/font-metrics.py --text-image-only
+python3 scripts/validate-text-image.py
+python3 scripts/font-report.py
+python3 -m pytest tests/test_text_image.py
+```
+
+A full `font-metrics.py` run measures them too, on upright faces only, because the report reads each family's upright representative. The prose samples come from Wikisource (*The Small House at Allington* and *Middlemarch*, chapter 1) and are frozen in `scripts/text-image-samples/`, with the code sample. The algorithm version hashes the code and the samples, so changing either marks the replication as not checked until it is re-run.
 
 ## License
 

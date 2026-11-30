@@ -16,6 +16,8 @@ import html
 import json
 import os
 import re
+import hashlib
+import math
 import statistics
 from dataclasses import dataclass, field
 from typing import Any, NamedTuple
@@ -276,6 +278,11 @@ class Family:
     @property
     def ink(self) -> dict[str, Any]:
         return self.representative.get("ink") or {}
+
+    @property
+    def text_image(self) -> dict[str, Any]:
+        value = self.representative.get("text_image") or {}
+        return {} if "error" in value else value
 
     @property
     def stroke(self) -> dict[str, Any]:
@@ -940,9 +947,9 @@ color:var(--dim)}
 button.copy:hover{border-color:var(--accent);color:var(--accent)}
 button.copy.done{border-color:var(--ok);color:var(--ok)}
 th button.sort{text-transform:none;letter-spacing:normal}
-.explorer .g-axes,.explorer .g-coverage,.explorer .g-facts{display:none}
+.explorer .g-axes,.explorer .g-coverage,.explorer .g-facts,.explorer .g-image{display:none}
 .explorer.show-axes .g-axes,.explorer.show-coverage .g-coverage,
-.explorer.show-facts .g-facts{display:table-cell}
+.explorer.show-facts .g-facts,.explorer.show-image .g-image{display:table-cell}
 .inband{background:#eef4e6;padding:0 2px}
 .board-controls{background:#fff;border:1px solid var(--line);padding:8px 10px;margin:8px 0;
 font-size:12px}
@@ -1047,7 +1054,7 @@ BOARD_JS = r'''
     if (index < 0) { state.sort = 'rank'; index = 0; }
     sortTable(board, index, state.dir);
     board.sortTo(index, state.dir);
-    ['axes', 'coverage', 'facts'].forEach(function(group){
+    ['axes', 'coverage', 'facts', 'image'].forEach(function(group){
       var on = state.show.indexOf(group) >= 0;
       board.classList.toggle('show-' + group, on);
       controls.querySelector('[data-group="' + group + '"]').checked = on;
@@ -1108,7 +1115,7 @@ BOARD_JS = r'''
       next.f[parts[0]] = (parts[1] || '').split('.').filter(Boolean);
     });
     next.show = (params.get('show') || '').split(',').filter(function(g){
-      return ['axes', 'coverage', 'facts'].indexOf(g) >= 0; });
+      return ['axes', 'coverage', 'facts', 'image'].indexOf(g) >= 0; });
     next.q = params.get('q') || '';
     return next;
   }
@@ -1295,6 +1302,8 @@ def slug(name: str) -> str:
 def preview_status(family: Family) -> str:
     if family.installed:
         return "installed"
+    if any(row.get("webfont_withheld") for row in family.recent):
+        return "not served: licence"
     if family.webfont_only:
         return "catalogue webfont only"
     if family.installed_sibling:
@@ -1362,6 +1371,16 @@ def terminal_preview(family: Family, rank: int, polarity: str, background: str) 
         f"{lines}</div></figure>")
 
 
+def withheld_note(families: list[Family]) -> str:
+    names = sorted({row["name"] for family in families for row in family.recent
+                    if row.get("webfont_withheld")})
+    if not names:
+        return ""
+    return (f"{len(names)} fonts are measured but not served, because their licence does not allow "
+            f"serving the available file: {', '.join(esc(name) for name in names)}. The reason for "
+            f"each is in the same file.")
+
+
 def preview_section(ranked: list[Family], light: dict[str, str], dark: dict[str, str]) -> str:
     def pairs(rows: list[tuple[int, Family]]) -> str:
         return "".join(terminal_preview(family, rank, "light", light["bg"])
@@ -1377,10 +1396,13 @@ def preview_section(ranked: list[Family], light: dict[str, str], dark: dict[str,
 {PREVIEW_PX}&nbsp;px and the font's own default line height. Palettes are the sibling report's
 winners, modus-operandi and catppuccin-mocha, read from <code>themes/claude/</code>.</p>
 <p class="note">Installed designs render only on a machine that has them, and uninstalled
-designs load from a copy of the programmingfonts.org webfont served with this report. That file
+designs load from a copy of the programmingfonts.org webfont served with this report, or of the
+upstream repository's webfont for a font the catalogue does not list. That file
 can be an older build than the release that was measured, so the measured numbers are the
 record. Files over 2.5&nbsp;MiB are not served. A preview that cannot get its font says so in
 its caption.</p>
+<p class="note">Each served file's copyright and licence are in
+<a href="fonts/LICENSES.txt">fonts/LICENSES.txt</a>. {withheld_note(ranked)}</p>
 <p class="note">Browser synthesis is off, so every bold and italic here is a real drawn face,
 not a slanted or thickened regular. The last four rows of each preview show the four styles
 side by side, and a row names the reason when a style cannot be shown. Where a font has no
@@ -1481,6 +1503,7 @@ def card_html(family: Family, rank: int) -> str:
            f" &middot; box {coverage.get('box_drawing_pct', 0) * 100:.0f}%"),
         ("rendering", esc(family.details.get("rendering", ""))),
         ("weights", esc(family.details.get("weights", ""))),
+        ("text image", text_image_detail(family)),
     ]
     if not (features.get("zero_marked")):
         pass
@@ -1700,6 +1723,13 @@ def board_columns(bands: dict[str, tuple[float, float]]) -> list[Column]:
                lambda f, r: in_band(f.vertical.get("default_line_height_em"), "rhythm", 3),
                first="up"),
     ]
+    columns += [
+        Column("stripe", text_image_label("stripe<br>peak", "ac"),
+               lambda f, r: text_image_sort(f, "ac_peak"), stripe_cell, first="up", group="image"),
+        Column("residual", text_image_label("1/f<br>residual", "residual"),
+               lambda f, r: text_image_sort(f, "residual"),
+               lambda f, r: fmt(text_image_value(f, "residual"), 0), first="up", group="image"),
+    ]
     columns += [Column(f"axis_{axis}", esc(AXIS_LABELS[axis]).replace(" ", "<br>", 1),
                        score(axis), (lambda key: lambda f, r: fmt(f.scores.get(key), 0))(axis),
                        group="axes")
@@ -1724,7 +1754,68 @@ def board_columns(bands: dict[str, tuple[float, float]]) -> list[Column]:
 
 
 COLUMN_GROUPS = [("axes", "axis scores"), ("coverage", "glyph coverage"),
-                 ("facts", "licence and faces")]
+                 ("facts", "licence and faces"), ("image", "text-image statistics")]
+
+# Replication state of each text-image statistic: "replicated", "not replicated" or
+# "not checked". Set by main() from docs/text-image-validation.json before rendering.
+TEXT_IMAGE_STATUS: dict[str, str] = {"ac": "not checked", "residual": "not checked"}
+
+
+def text_image_value(family: Family, key: str, sample: str = "code") -> float | None:
+    return (family.text_image.get(sample) or {}).get(key)
+
+
+TEXT_IMAGE_TIPS = {
+    "ac": "Image statistic of a rendered code page. Higher stripe peaks were read more slowly in "
+          "prose studies (Wilkins, Smith & Penacchio 2020); not calibrated for code. Not eye strain.",
+    "residual": "Image statistic of a rendered code page: departure from natural-scene 1/f "
+                "statistics (Penacchio & Wilkins 2015, circular-cone variant). Larger went with "
+                "more discomfort and less-preferred settings in prose studies; not calibrated "
+                "for code. Not eye strain.",
+}
+
+
+def text_image_label(label: str, statistic: str) -> str:
+    status = TEXT_IMAGE_STATUS[statistic]
+    flag = "" if status == "replicated" else f'<br><span class="flag">{esc(status)}</span>'
+    return f'<span title="{esc(TEXT_IMAGE_TIPS[statistic])}">{label}</span>{flag}'
+
+
+def text_image_sort(family: Family, key: str) -> str | None:
+    """Sort key with six significant digits, so small values never collapse to one."""
+    value = text_image_value(family, key)
+    return None if value is None else format(value, ".6g")
+
+
+def stripe_cell(family: Family, rank: int | None) -> str:
+    cell = fmt(text_image_value(family, "ac_peak"), 3)
+    if family.text_image.get("cell_pitch"):
+        cell += ' <span class="flag">cell pitch</span>'
+    return cell
+
+
+def validation_protocol() -> str:
+    """Fingerprint of validate-text-image.py as it is now (see its protocol())."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "validate-text-image.py")
+    if not os.path.exists(path):
+        return ""
+    with open(path, "rb") as handle:
+        return hashlib.sha256(handle.read()).hexdigest()[:12]
+
+
+def text_image_status(validation: dict[str, Any] | None,
+                      records: list[dict[str, Any]]) -> dict[str, str]:
+    """Whether each statistic replicated the paper, for the algorithm that measured the fonts.
+
+    A validation run of another algorithm version says nothing about these numbers.
+    """
+    versions = {(record.get("text_image") or {}).get("version") for record in records
+                if (record.get("text_image") or {}).get("version")}
+    if (not validation or versions != {validation.get("version")}
+            or validation.get("protocol") != validation_protocol()):
+        return {"ac": "not checked", "residual": "not checked"}
+    return {key: "replicated" if passed else "not replicated"
+            for key, passed in validation["gates"].items()}
 
 
 class Facet(NamedTuple):
@@ -1786,6 +1877,16 @@ BOARD_VIEWS = [
     View("not-latin", "Beyond Latin", "rank", "up", {"cyrillic": ["full"], "greek": ["full"]},
          ["coverage"]),
 ]
+# Offered only when the statistic replicated the paper's Table 1 for this algorithm.
+TEXT_IMAGE_VIEWS = {
+    "ac": View("stripes", "Predicted reading speed", "stripe", "up", {}, ["image"]),
+    "residual": View("comfort", "Predicted comfort", "residual", "up", {}, ["image"]),
+}
+
+
+def board_views() -> list[View]:
+    return BOARD_VIEWS + [view for key, view in TEXT_IMAGE_VIEWS.items()
+                          if TEXT_IMAGE_STATUS[key] == "replicated"]
 
 
 def sort_attr(value: Any) -> str:
@@ -1807,10 +1908,10 @@ def board_row(family: Family, rank: int | None, columns: list[Column],
 
 def board_controls(columns: list[Column], facets: list[Facet], total: int) -> str:
     states = {view.key: {"sort": view.sort, "dir": view.direction, "f": view.facets,
-                         "show": view.groups} for view in BOARD_VIEWS}
+                         "show": view.groups} for view in board_views()}
     views_json = json.dumps(states).replace("</", "<\\/")
     views = "".join(f'<button type="button" class="pick view" data-view="{view.key}">'
-                    f'{esc(view.label)}</button>' for view in BOARD_VIEWS)
+                    f'{esc(view.label)}</button>' for view in board_views())
     chips = "".join(
         f'<button type="button" class="pick" data-facet="{facet.key}" data-value="{value}" '
         f'aria-pressed="false">{esc(label)}</button>'
@@ -2226,6 +2327,8 @@ def source_label(row: dict[str, Any]) -> str:
         return f"full release ({esc(row.get('version') or 'cask')})"
     if row["source"] == "webfont":
         return "catalogue webfont"
+    if row["source"] == "upstream":
+        return f"full release ({esc(row.get('version') or 'upstream')}, upstream repo)"
     return "&mdash;"
 
 
@@ -2361,6 +2464,15 @@ def recent_section(ranked: list[Family], families: list[Family], manifest: dict[
     if not manifest:
         return ""
     rows = recent_rows(ranked, families, manifest)
+    listed = [item for item in rows if not item[0].get("extra")]
+    added = [item[0] for item in rows if item[0].get("extra")]
+    added_note = ""
+    if added:
+        names = ", ".join(f'<a href="{esc(row["website"])}">{esc(row["name"])}</a>' for row in added)
+        one = len(added) == 1
+        added_note = (f" {'One more font' if one else f'{len(added)} more fonts'} that the catalogue "
+                      f"does not list yet {'was' if one else 'were'} added from "
+                      f"{'its upstream repository' if one else 'their upstream repositories'}: {names}.")
     tested = [item for item in rows if item[2] is not None]
     skipped = [item for item in rows if item[0]["status"].startswith("skipped")]
     failed = [item for item in rows if item[0]["status"].startswith("failed")]
@@ -2387,17 +2499,139 @@ def recent_section(ranked: list[Family], families: list[Family], manifest: dict[
     return f"""<h2>Fonts released after {manifest["cutoff_year"]}</h2>
 <p class="note">The <a href="{esc(catalogue["url"])}">programmingfonts.org</a> catalogue
 lists {catalogue["entries"]} fonts at commit <code>{esc(commit[:7])}</code>, read on
-{esc(catalogue["fetched"])}. {len(rows)} carry a release year after {manifest["cutoff_year"]}.
-{len(tested)} of those were measured and ranked above, as {len(designs)} designs on the same
+{esc(catalogue["fetched"])}. {len(listed)} carry a release year after {manifest["cutoff_year"]}.{added_note}
+In all, {len(tested)} were measured and ranked above, as {len(designs)} designs on the same
 scales as everything else. {len(skipped)} are commercial and were not downloaded,
 {len(unranked)} fetched but did not qualify, and {len(failed)} failed to download. The year is the catalogue's,
-so a reissue or a later release of an older design keeps whatever the catalogue states.</p>
+so a reissue or a later release of an older design keeps whatever the catalogue states. A
+font added by hand carries the year of its first upstream release.</p>
 {"".join(outcome)}
 {recent_table(rows)}
 <p class="note">Nothing here was installed: files sit in a gitignored cache read only by the
-measurement. A <i>full release</i> comes from the Homebrew cask's upstream archive. A
+measurement. A <i>full release</i> comes from the Homebrew cask's upstream archive or, for a font the
+catalogue does not list, from its upstream repository at the commit the manifest records. A
 <i>catalogue webfont</i> is what programmingfonts.org serves, used when no cask exists.
 {webfont_note(meta.get("webfont_control"))}</p>
+"""
+
+
+def spearman(xs: list[float], ys: list[float]) -> float | None:
+    """Spearman's rho with average ranks for ties; None for fewer than three pairs."""
+    def ranks(values: list[float]) -> list[float]:
+        order = sorted(range(len(values)), key=lambda i: values[i])
+        out = [0.0] * len(values)
+        start = 0
+        while start < len(order):
+            end = start
+            while end + 1 < len(order) and values[order[end + 1]] == values[order[start]]:
+                end += 1
+            for position in range(start, end + 1):
+                out[order[position]] = (start + end) / 2
+            start = end + 1
+        return out
+    if len(xs) < 3:
+        return None
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = statistics.fmean(rx), statistics.fmean(ry)
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    den = math.sqrt(sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry))
+    return num / den if den else None
+
+
+def text_image_detail(family: Family) -> str:
+    code, prose = family.text_image.get("code") or {}, family.text_image.get("prose") or {}
+    if not code:
+        return "&mdash;"
+    pitch = " (cell pitch)" if family.text_image.get("cell_pitch") else ""
+
+    def gap(key: str) -> float | None:
+        if code.get(key) is None or prose.get(key) is None:
+            return None
+        return prose[key] - code[key]
+    return (f"code: stripe peak {fmt(code.get('ac_peak'), 3)} at {fmt(code.get('ac_lag_em'), 3)} em"
+            f"{pitch}, 1/f residual {fmt(code.get('residual'), 0)} &middot; prose: stripe peak "
+            f"{fmt(prose.get('ac_peak'), 3)}, 1/f residual {fmt(prose.get('residual'), 0)} "
+            f"&middot; prose minus code: {fmt(gap('ac_peak'), 3)}, {fmt(gap('residual'), 0)}")
+
+
+def text_image_section(validation: dict[str, Any] | None, ranked: list[Family]) -> str:
+    """How the two text-image columns are measured, whether they replicate, and what they echo."""
+    measured = [family for family in ranked if text_image_value(family, "ac_peak") is not None]
+    pitch = sum(bool(family.text_image.get("cell_pitch")) for family in measured)
+    shifts = [abs(text_image_value(f, "ac_peak") - text_image_value(f, "ac_peak", "prose"))
+              for f in measured if text_image_value(f, "ac_peak", "prose") is not None]
+    residual_shifts = [abs(text_image_value(f, "residual") - text_image_value(f, "residual", "prose"))
+                       for f in measured if text_image_value(f, "residual") is not None
+                       and text_image_value(f, "residual", "prose") is not None]
+    if validation and TEXT_IMAGE_STATUS["ac"] != "not checked":
+        rho = validation["rho"]
+        outcome = (
+            f"Against the paper's Table 1, on the {len(validation['fonts'])} of its fonts that ship "
+            f"with macOS, the stripe peak ranks the fonts with Spearman &rho;&nbsp;=&nbsp;"
+            f"{rho['ac_hinted']:.3f} ({rho['ac_oversampled']:.3f} rendered at {validation['geometry']['oversample']}&times; and averaged down). A guess "
+            f"that knows only monospace, sans or serif already reaches {validation['baseline_ac']:.3f}, "
+            f"so the bar was to beat it: <b>{TEXT_IMAGE_STATUS['ac']}</b>. The 1/f residual ranks "
+            f"them at &rho;&nbsp;=&nbsp;{rho['residual_hinted']:.3f} ({rho['residual_oversampled']:.3f} "
+            f"oversampled) against a declared bar of {validation['residual_gate']}: "
+            f"<b>{TEXT_IMAGE_STATUS['residual']}</b>. The paper's residuals came from its final "
+            f"model, which fits an anisotropic template averaged from 350 photographs; this one fits "
+            f"the circular cone (Penacchio &amp; Wilkins 2015, Table 1 column E), and the paper set its "
+            f"pages in Microsoft Word where this uses FreeType, so the comparison on that column "
+            f"is exploratory, and a mismatch does not show the paper wrong.")
+        rows = "".join(
+            f"<tr><td>{esc(font['name'])}</td><td>{esc(font['class'])}</td>"
+            f"<td class=\"num\">{font['hinted']['ac']['mean']:.3f}</td>"
+            f"<td class=\"num\">{font['paper']['ac']:.3f}</td>"
+            f"<td class=\"num\">{font['hinted']['residual']['mean']:.0f}</td>"
+            f"<td class=\"num\">{font['paper']['residual_e12']:.2f}</td></tr>"
+            for font in validation["fonts"])
+        replication = table(
+            "<tr><th>font</th><th>class</th><th class=\"num\">stripe peak<br>here</th>"
+            "<th class=\"num\">stripe peak<br>paper</th><th class=\"num\">1/f residual<br>here</th>"
+            "<th class=\"num\">residual &times;10<sup>12</sup><br>paper</th></tr>",
+            rows, "text image replication", "board sortable")
+    else:
+        outcome = ("The replication check has not been run for the algorithm that measured these "
+                   "fonts, so both columns are marked <b>not checked</b>. Run "
+                   "<code>scripts/validate-text-image.py</code>.")
+        replication = ""
+    axes = [("density", "ink density"), ("aperture", "aperture"), ("rhythm", "rhythm"),
+            ("weights", "weights"), ("monoline", "monoline")]
+    echo_rows = []
+    for key, label in (("ac_peak", "stripe peak"), ("residual", "1/f residual")):
+        cells = []
+        for axis, _name in axes:
+            pairs = [(text_image_value(f, key), f.scores.get(axis)) for f in measured
+                     if text_image_value(f, key) is not None and f.scores.get(axis) is not None]
+            value = spearman([a for a, _b in pairs], [b for _a, b in pairs])
+            cells.append(f'<td class="num">{fmt(value, 2)}</td>')
+        echo_rows.append(f"<tr><td>{label}</td>{''.join(cells)}</tr>")
+    echo = table("<tr><th>statistic</th>" + "".join(f'<th class="num">{esc(name)}</th>'
+                                                      for _axis, name in axes) + "</tr>",
+                 "".join(echo_rows), "text image redundancy", "roles")
+    return f"""<h3>Text-image statistics</h3>
+<p class="note">Two columns in the <i>text-image statistics</i> group are measured on a rendered
+page rather than on glyphs: 80-column code from this repo and a prose passage, set at 13&nbsp;px on
+a 2&times; display (26 device px per em, 220&nbsp;ppi) at the font's own line height, analysed on the
+central 512&nbsp;px square. <b>Stripe peak</b> is the first peak of the horizontal autocorrelation
+(Wilkins, Smith &amp; Penacchio 2020): text whose vertical strokes repeat more evenly scores higher,
+and in their prose studies such text was read more slowly. <b>1/f residual</b> is how far the
+contrast-sensitivity-weighted Fourier spectrum departs from the 1/f cone of natural scenes, viewed
+from 60&nbsp;cm (Penacchio &amp; Wilkins 2015): in their studies a larger departure went with more
+discomfort for images and with less-preferred text settings. Lower is predicted better for both.
+Both were calibrated on prose read by students, not on code, and neither measures eye strain.
+The columns show the code page; each font's card also gives the prose page. They feed no ranking.</p>
+<p class="note">{outcome}</p>
+{replication}
+<p class="note">A monospace grid repeats every cell, so a stripe peak can sit on the cell width
+instead of the letter strokes; {pitch} of {len(measured)} designs {'is' if pitch == 1 else 'are'} flagged
+<i>cell pitch</i>.
+Between the code and prose pages the stripe peak moves by a median of
+{fmt(statistics.median(shifts) if shifts else None, 3)} and the 1/f residual by a median of
+{fmt(statistics.median(residual_shifts) if residual_shifts else None, 0)}; each card gives its own
+differences. How far each statistic only echoes an
+axis already scored, as Spearman &rho; across the ranked designs:</p>
+{echo}
 """
 
 
@@ -2831,6 +3065,7 @@ implied by the ranking. One of these axes measures robustness rather than comfor
 <ul class="method">
 {''.join(f'<li>{point}</li>' for point in method_points)}
 </ul>
+{text_image_section(meta.get("text_image_validation"), ranked)}
 
 <h3>Bands and anchors</h3>
 <p class="note">Every axis is a scale or a band. A <b>declared</b> anchor is placed
@@ -3023,6 +3258,8 @@ def main() -> None:
     parser.add_argument("--recent", default="docs/recent-fonts.json",
                         help="manifest written by fetch-recent-fonts.py")
     parser.add_argument("--control-out", default="docs/recent-fonts-control.json")
+    parser.add_argument("--text-image-validation", default="docs/text-image-validation.json",
+                        help="written by validate-text-image.py")
     parser.add_argument("--write-control", metavar="DIR",
                         help="size webfont bias from a --prefer webfont run in DIR, then exit")
     args = parser.parse_args()
@@ -3059,6 +3296,12 @@ def main() -> None:
         with open(args.control_out) as handle:
             meta["webfont_control"] = json.load(handle)
 
+    validation = None
+    if os.path.exists(args.text_image_validation):
+        with open(args.text_image_validation) as handle:
+            validation = json.load(handle)
+    meta["text_image_validation"] = validation
+    TEXT_IMAGE_STATUS.update(text_image_status(validation, records))
     css = base_css("docs/palette-report.html")
     document = with_contents(build_document(families, bands, css, meta))
     os.makedirs(os.path.dirname(args.out), exist_ok=True)

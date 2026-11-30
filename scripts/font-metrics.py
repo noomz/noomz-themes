@@ -21,6 +21,8 @@ from dataclasses import asdict, dataclass, field, replace
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
+
+import text_image
 from fontTools.ttLib import TTFont, TTCollection
 from fontTools.varLib import instancer
 
@@ -881,6 +883,54 @@ def measure_face(face: Face) -> dict[str, Any]:
     return record
 
 
+def text_image_record(record: dict[str, Any]) -> dict[str, Any] | None:
+    """Stripe peak and 1/f residual for one measured face; see text_image.py."""
+    line_height = (record.get("vertical") or {}).get("default_line_height_em")
+    if not line_height or not record.get("advance_em"):
+        return {"error": "no line height or advance"}
+    return _safe("text_image", text_image.measure_text_image, record["path"], record["index"],
+                 line_height, record["advance_em"])
+
+
+def add_text_image_records(records: list[dict[str, Any]]) -> int:
+    """Set `text_image` on every face the report could use as a family's representative.
+
+    The report reads these from the representative face only, which is upright whenever the
+    family has an upright face. An italic is skipped only when its family has an upright face
+    in the same folder: the report can drop a design's downloaded faces when an installed copy
+    exists, and an installed italic whose upright was only downloaded may become representative.
+    Returns how many measured faces got no value.
+    """
+    def home(record: dict[str, Any]) -> tuple[str, str]:
+        return record["family"], os.path.dirname(record["path"])
+
+    has_upright = {home(record) for record in records if not record.get("is_italic")}
+    errors = 0
+    for number, record in enumerate(records, start=1):
+        record.pop("text_image", None)
+        if record.get("is_italic") and home(record) in has_upright:
+            continue
+        record["text_image"] = text_image_record(record)
+        errors += "error" in (record["text_image"] or {"error": 1})
+        if number % 200 == 0:
+            print(f"  text image {number}/{len(records)}")
+    return errors
+
+
+def add_text_image(path: str) -> None:
+    """Measure only the text-image fields of an existing metrics file, in place.
+
+    The face set and every other field stay as they are, so no existing score can move.
+    """
+    with open(path) as handle:
+        records = json.load(handle)
+    errors = add_text_image_records(records)
+    with open(f"{path}.part", "w") as handle:
+        json.dump(records, handle, indent=1, sort_keys=True)
+    os.replace(f"{path}.part", path)
+    print(f"wrote text_image for {len(records)} faces in {path}, {errors} without a value")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default="docs/font-metrics.json")
@@ -891,7 +941,12 @@ def main() -> None:
                         help="also scan this directory, e.g. .cache/recent-fonts (repeatable)")
     parser.add_argument("--instances", default=".cache/variable-instances",
                         help="where named instances of installed variable-only fonts are written")
+    parser.add_argument("--text-image-only", action="store_true",
+                        help="add only the text-image fields to the existing --out file")
     args = parser.parse_args()
+    if args.text_image_only:
+        add_text_image(args.out)
+        return
     extra_dirs = [os.path.abspath(directory) for directory in args.extra_fonts]
 
     faces, stats = load_faces(extra_dirs)
@@ -915,6 +970,8 @@ def main() -> None:
             results.append(record)
         print(f"{family}: {len(members)} faces")
 
+    missing = add_text_image_records(results)
+    print(f"text image: {missing} measured faces without a value")
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w") as handle:
         json.dump(results, handle, indent=1, sort_keys=True)

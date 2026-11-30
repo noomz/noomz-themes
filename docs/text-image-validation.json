@@ -1,0 +1,440 @@
+{
+ "baseline_ac": 0.8939165274178947,
+ "fft_model": "E (isotropic, CSF-weighted)",
+ "fonts": [
+  {
+   "class": "mono",
+   "file": "/System/Library/Fonts/Supplemental/Andale Mono.ttf",
+   "hinted": {
+    "ac": {
+     "eliot": 0.211,
+     "mean": 0.2182,
+     "trollope": 0.2253
+    },
+    "residual": {
+     "eliot": 4762.011,
+     "mean": 4841.5581,
+     "trollope": 4921.1052
+    }
+   },
+   "index": 0,
+   "name": "Andale Mono",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.1967,
+     "mean": 0.2047,
+     "trollope": 0.2127
+    },
+    "residual": {
+     "eliot": 4536.8224,
+     "mean": 4647.037,
+     "trollope": 4757.2516
+    }
+   },
+   "paper": {
+    "ac": 0.196,
+    "residual_e12": 3.92
+   },
+   "sha256": "ca436a8f07f6699107542ebe19dcc9478f12aa666927699e9fa10115e7d2ee95"
+  },
+  {
+   "class": "sans",
+   "file": "/System/Library/Fonts/Supplemental/Arial.ttf",
+   "hinted": {
+    "ac": {
+     "eliot": 0.3319,
+     "mean": 0.3256,
+     "trollope": 0.3193
+    },
+    "residual": {
+     "eliot": 4901.6989,
+     "mean": 4859.1402,
+     "trollope": 4816.5815
+    }
+   },
+   "index": 0,
+   "name": "Arial",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.3314,
+     "mean": 0.326,
+     "trollope": 0.3207
+    },
+    "residual": {
+     "eliot": 5061.8358,
+     "mean": 5064.6426,
+     "trollope": 5067.4495
+    }
+   },
+   "paper": {
+    "ac": 0.395,
+    "residual_e12": 5.1
+   },
+   "sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
+  },
+  {
+   "class": "serif",
+   "file": "/System/Library/Fonts/Supplemental/Athelas.ttc",
+   "hinted": {
+    "ac": {
+     "eliot": 0.406,
+     "mean": 0.3978,
+     "trollope": 0.3895
+    },
+    "residual": {
+     "eliot": 5372.9325,
+     "mean": 5330.6629,
+     "trollope": 5288.3932
+    }
+   },
+   "index": 0,
+   "name": "Athelas",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.4063,
+     "mean": 0.4019,
+     "trollope": 0.3975
+    },
+    "residual": {
+     "eliot": 5472.0937,
+     "mean": 5378.7424,
+     "trollope": 5285.3911
+    }
+   },
+   "paper": {
+    "ac": 0.423,
+    "residual_e12": 3.4
+   },
+   "sha256": "76964ac64d10daf427de8e7100e131198cc6530b46ee4afeb1f10b329b45d332"
+  },
+  {
+   "class": "sans",
+   "file": "/System/Library/Fonts/Supplemental/Ayuthaya.ttf",
+   "hinted": {
+    "ac": {
+     "eliot": 0.2686,
+     "mean": 0.2672,
+     "trollope": 0.2658
+    },
+    "residual": {
+     "eliot": 4115.6498,
+     "mean": 4131.7125,
+     "trollope": 4147.7752
+    }
+   },
+   "index": 0,
+   "name": "Ayuthaya",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.2765,
+     "mean": 0.2752,
+     "trollope": 0.274
+    },
+    "residual": {
+     "eliot": 4437.9887,
+     "mean": 4429.2227,
+     "trollope": 4420.4568
+    }
+   },
+   "paper": {
+    "ac": 0.283,
+    "residual_e12": 4.62
+   },
+   "sha256": "166f04f5e8bdb2c12edc07ddf09f0c047080ec5245eaaf581f182a983e3acf48"
+  },
+  {
+   "class": "serif",
+   "file": "/System/Library/Fonts/Supplemental/Baskerville.ttc",
+   "hinted": {
+    "ac": {
+     "eliot": 0.4248,
+     "mean": 0.4176,
+     "trollope": 0.4104
+    },
+    "residual": {
+     "eliot": 5441.1664,
+     "mean": 5465.0584,
+     "trollope": 5488.9503
+    }
+   },
+   "index": 0,
+   "name": "Baskerville",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.3962,
+     "mean": 0.3865,
+     "trollope": 0.3768
+    },
+    "residual": {
+     "eliot": 5407.5813,
+     "mean": 5479.8485,
+     "trollope": 5552.1157
+    }
+   },
+   "paper": {
+    "ac": 0.434,
+    "residual_e12": 4.4
+   },
+   "sha256": "049ec225cd13060da91d0042f304174c71854db38c71e70f84760f4b0f063d8a"
+  },
+  {
+   "class": "serif",
+   "file": "/System/Library/Fonts/Supplemental/Charter.ttc",
+   "hinted": {
+    "ac": {
+     "eliot": 0.3989,
+     "mean": 0.3957,
+     "trollope": 0.3926
+    },
+    "residual": {
+     "eliot": 5133.5066,
+     "mean": 5168.8944,
+     "trollope": 5204.2822
+    }
+   },
+   "index": 0,
+   "name": "Charter",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.4134,
+     "mean": 0.4094,
+     "trollope": 0.4055
+    },
+    "residual": {
+     "eliot": 5263.3951,
+     "mean": 5350.8198,
+     "trollope": 5438.2445
+    }
+   },
+   "paper": {
+    "ac": 0.426,
+    "residual_e12": 3.7
+   },
+   "sha256": "58bb71a9ce92888987eb98d79818f95554903aa1c141936fd4b224b484e88265"
+  },
+  {
+   "class": "sans",
+   "file": "/System/Library/Fonts/Supplemental/GillSans.ttc",
+   "hinted": {
+    "ac": {
+     "eliot": 0.3564,
+     "mean": 0.3545,
+     "trollope": 0.3526
+    },
+    "residual": {
+     "eliot": 4746.7071,
+     "mean": 4814.4141,
+     "trollope": 4882.1212
+    }
+   },
+   "index": 0,
+   "name": "Gill Sans",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.3633,
+     "mean": 0.3633,
+     "trollope": 0.3633
+    },
+    "residual": {
+     "eliot": 5027.2235,
+     "mean": 4972.8643,
+     "trollope": 4918.5052
+    }
+   },
+   "paper": {
+    "ac": 0.403,
+    "residual_e12": 4.74
+   },
+   "sha256": "43c9322041e6fe7e448c988bc09767a9c4a081ad72ea56e9c51f571557eef7e8"
+  },
+  {
+   "class": "sans",
+   "file": "/System/Library/Fonts/Helvetica.ttc",
+   "hinted": {
+    "ac": {
+     "eliot": 0.3071,
+     "mean": 0.2974,
+     "trollope": 0.2878
+    },
+    "residual": {
+     "eliot": 5183.1322,
+     "mean": 5100.0394,
+     "trollope": 5016.9466
+    }
+   },
+   "index": 0,
+   "name": "Helvetica",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.3164,
+     "mean": 0.3077,
+     "trollope": 0.299
+    },
+    "residual": {
+     "eliot": 5099.9857,
+     "mean": 5120.7018,
+     "trollope": 5141.4178
+    }
+   },
+   "paper": {
+    "ac": 0.403,
+    "residual_e12": 3.74
+   },
+   "sha256": "658718d77497145281cb0ec45ff2fe7c6e18062b2a38f837d0d792d9be3a9ba3"
+  },
+  {
+   "class": "sans",
+   "file": "/System/Library/Fonts/Supplemental/Microsoft Sans Serif.ttf",
+   "hinted": {
+    "ac": {
+     "eliot": 0.348,
+     "mean": 0.3406,
+     "trollope": 0.3331
+    },
+    "residual": {
+     "eliot": 5033.5391,
+     "mean": 5004.9111,
+     "trollope": 4976.2832
+    }
+   },
+   "index": 0,
+   "name": "Microsoft Sans Serif",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.3485,
+     "mean": 0.3412,
+     "trollope": 0.3339
+    },
+    "residual": {
+     "eliot": 5276.7105,
+     "mean": 5243.1973,
+     "trollope": 5209.684
+    }
+   },
+   "paper": {
+    "ac": 0.408,
+    "residual_e12": 3.76
+   },
+   "sha256": "681fd20f201435edc09fac432cd5409722ca8fd10970dc3dc9be1b2de4b0ef43"
+  },
+  {
+   "class": "serif",
+   "file": "/System/Library/Fonts/Times.ttc",
+   "hinted": {
+    "ac": {
+     "eliot": 0.4034,
+     "mean": 0.4037,
+     "trollope": 0.4041
+    },
+    "residual": {
+     "eliot": 4926.5128,
+     "mean": 4918.8442,
+     "trollope": 4911.1756
+    }
+   },
+   "index": 0,
+   "name": "Times",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.4224,
+     "mean": 0.4209,
+     "trollope": 0.4195
+    },
+    "residual": {
+     "eliot": 5360.2976,
+     "mean": 5313.9282,
+     "trollope": 5267.5589
+    }
+   },
+   "paper": {
+    "ac": 0.445,
+    "residual_e12": 5.03
+   },
+   "sha256": "79d8f1b02824796dda7234574826455c6cc62e898b2728c834859baad3332727"
+  },
+  {
+   "class": "sans",
+   "file": "/System/Library/Fonts/Supplemental/Verdana.ttf",
+   "hinted": {
+    "ac": {
+     "eliot": 0.3239,
+     "mean": 0.3207,
+     "trollope": 0.3176
+    },
+    "residual": {
+     "eliot": 4668.7024,
+     "mean": 4748.449,
+     "trollope": 4828.1956
+    }
+   },
+   "index": 0,
+   "name": "Verdana",
+   "oversampled": {
+    "ac": {
+     "eliot": 0.3195,
+     "mean": 0.3185,
+     "trollope": 0.3174
+    },
+    "residual": {
+     "eliot": 4817.9384,
+     "mean": 4814.5685,
+     "trollope": 4811.1986
+    }
+   },
+   "paper": {
+    "ac": 0.387,
+    "residual_e12": 4.2
+   },
+   "sha256": "0da8c12f3e15d95585434d2cf294b3113a3e3fc84bf9ba9d64f2ef834ef4bd98"
+  }
+ ],
+ "gates": {
+  "ac": true,
+  "residual": false
+ },
+ "geometry": {
+  "line_spacing": 1.15,
+  "margin_px": 144,
+  "oversample": 8,
+  "page_px": [
+   1162,
+   1616
+  ],
+  "ppd": 59.38,
+  "px_per_em": 20.002
+ },
+ "paper": "Wilkins, Smith & Penacchio (2020), Vision 4(1):18, Table 1",
+ "protocol": "ec1c8153a269",
+ "residual_gate": 0.618,
+ "rho": {
+  "ac_hinted": 0.9293873770595387,
+  "ac_hinted_eliot": 0.9020524542048464,
+  "ac_hinted_loo": [
+   0.9057792600832962,
+   0.9636363636363635
+  ],
+  "ac_hinted_trollope": 0.9384990180111028,
+  "ac_oversampled": 0.9202757361079746,
+  "ac_oversampled_eliot": 0.9202757361079746,
+  "ac_oversampled_loo": [
+   0.8936211492096949,
+   0.9515151515151514
+  ],
+  "ac_oversampled_trollope": 0.9202757361079746,
+  "residual_hinted": -0.5181818181818182,
+  "residual_hinted_eliot": -0.5090909090909091,
+  "residual_hinted_loo": [
+   -0.6727272727272726,
+   -0.43030303030303024
+  ],
+  "residual_hinted_trollope": -0.6818181818181819,
+  "residual_oversampled": -0.3454545454545455,
+  "residual_oversampled_eliot": -0.3090909090909091,
+  "residual_oversampled_loo": [
+   -0.4787878787878787,
+   -0.19999999999999998
+  ],
+  "residual_oversampled_trollope": -0.33636363636363636
+ },
+ "version": "48f26b8732ec"
+}

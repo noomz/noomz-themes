@@ -27,9 +27,11 @@ scripts/
   install.sh
   validate-claude-theme.py
   palette-report.py        palette metrics + report generator
-  fetch-recent-fonts.py    downloads post-2019 catalogue fonts -> .cache/recent-fonts, docs/fonts, docs/recent-fonts.json
+  fetch-recent-fonts.py    downloads post-2019 catalogue fonts and EXTRA_FONTS -> .cache/recent-fonts, docs/fonts, docs/recent-fonts.json
   font-metrics.py          measures installed and --extra-fonts fonts -> docs/font-metrics.json
   font-report.py           scoring + report generator -> docs/font-report.html
+  text_image.py            stripe peak + 1/f residual of rendered text (Wilkins 2020)
+  validate-text-image.py   replicates Wilkins 2020 Table 1 -> docs/text-image-validation.json
   font-report-meta.json    prose and sources for the font report
 ```
 
@@ -62,8 +64,14 @@ After changing the font measurement or scoring, re-run both font scripts in orde
 report reads the JSON, not the font files:
 
 ```sh
-python3 scripts/font-metrics.py --extra-fonts .cache/recent-fonts && python3 scripts/font-report.py
+python3 scripts/font-metrics.py --extra-fonts .cache/recent-fonts && python3 scripts/validate-text-image.py && python3 scripts/font-report.py
 ```
+
+`validate-text-image.py` must re-run whenever `scripts/text_image.py` or its samples change: the
+report shows a text-image column as replicated only while the validation's algorithm version
+matches the measurements'. `font-metrics.py --text-image-only` re-measures just those fields in
+place. Tests: `python3 -m pytest tests/test_text_image.py`. Label these columns as image
+statistics with predicted reading speed or comfort, never as eye strain.
 
 Omit `--extra-fonts` and the post-2019 test fonts drop out of the report. If
 `.cache/recent-fonts` is missing, run `uv run scripts/fetch-recent-fonts.py` first.
@@ -78,6 +86,11 @@ allows fonts only from its own origin. To refresh them from the existing manifes
 measuring anything, run `uv run scripts/fetch-recent-fonts.py --webfonts-only`, then
 regenerate the report. Publish the reports and `fonts/`, not all of `docs/`: artifact-host
 takes one 32 MiB tar per publish.
+
+Before a new font's webfont is served (a new catalogue entry or `EXTRA_FONTS`), check its licence:
+it must allow redistribution, and if it declares a Reserved Font Name the served file must be the
+unmodified release (compare glyph count and version with it). Otherwise add it to `WITHHELD` with
+the reason. `docs/fonts/LICENSES.txt` is generated and must be published with `fonts/`.
 
 `docs/font-metrics.json` is generated and untracked. The report is only as current as
 the last metrics run, so never edit the report's numbers by hand.
