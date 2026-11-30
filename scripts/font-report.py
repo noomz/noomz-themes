@@ -450,12 +450,17 @@ def build_families(records: list[dict[str, Any]], cache_root: str = "") -> list[
         if root_one != root_other:
             parent[root_other] = root_one
 
+    # Every catalogue entry a block's faces were downloaded for. A release can name its
+    # styles as different families (Commit Mono's hinted italics are "CommitMonoV143"), and a
+    # block that also holds the installed copy has an installed face as its representative,
+    # so comparing representatives alone would leave the other styles as a separate row.
+    downloads = [{download_key(face, cache_root) for face in block.faces} - {None}
+                 for block in blocks]
     for index, block in enumerate(blocks):
         for other_index in range(index + 1, len(blocks)):
             other = blocks[other_index]
             same_build = block.fingerprint == other.fingerprint
-            key = download_key(block.representative, cache_root)
-            same_download = key is not None and key == download_key(other.representative, cache_root)
+            same_download = bool(downloads[index] & downloads[other_index])
             same_name = normalize_name(block.name) == normalize_name(other.name)
             same_outline = signatures_match(
                 block.representative.get("design_signature"),
