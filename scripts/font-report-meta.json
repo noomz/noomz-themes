@@ -33,18 +33,21 @@
     "Mannos &amp; Sakrison (1974), <i>IEEE Transactions on Information Theory</i> 20(4):525&ndash;536 &mdash; the contrast sensitivity function used to weight the spectrum."
   ],
   "used_fonts": [
-    "Maple Mono",
-    "FiraCode Nerd Font Mono",
+    "OpenMono Nerd",
+    "Fira Code",
     "Hack Nerd Font Mono",
     "JetBrainsMono Nerd Font",
-    "Menlo"
+    "Menlo",
+    "Arundina Sans Mono Scaled"
   ],
-  "chooser_source": "kitty's font picker (cmd+shift+o / kitten choose-fonts) on this machine, 2026-11-04, kitty 0.50.0. The picker's backend lists families with kitty.fonts.list.create_family_groups(), so regenerate the list with: kitty +runpy 'from kitty.fonts.list import create_family_groups; print(sorted(create_family_groups()))'",
+  "chooser_source": "kitty's font picker (cmd+shift+o / kitten choose-fonts) on this machine, 2026-12-10, kitty 0.51.1. The picker's backend lists families with kitty.fonts.list.create_family_groups(), so regenerate the list with: kitty +runpy 'from kitty.fonts.list import create_family_groups; print(sorted(create_family_groups()))'",
   "chooser_families": [
     "Adwaita Mono",
     "Andale Mono",
     "Cascadia Code",
     "Cascadia Mono",
+    "CommitMono",
+    "CommitMonoV143",
     "Courier New",
     "Fantasque Sans Mono",
     "Fira Code",
@@ -64,6 +67,8 @@
     "Menlo",
     "Monaco",
     "Nordwand Mono",
+    "OpenMono",
+    "OpenMono Nerd",
     "PT Mono",
     "Rec Mono Casual",
     "Rec Mono Duotone",
@@ -73,6 +78,7 @@
     "Symbols Nerd Font Mono",
     "Tlwg Mono",
     "Tlwg Typo",
+    "Varcoda Mono",
     "iA Writer Duo V",
     "iA Writer Mono V"
   ],

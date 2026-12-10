@@ -2276,10 +2276,16 @@ def chooser_table(ranked: list[Family], all_families: list[Family],
             + f"<p class='axis-note'>{note}</p>")
 
 
+def configured(family: Family, wanted: set[str]) -> bool:
+    """Whether a configured font name (lowercased in `wanted`) is this row, under its own
+    name or a build folded into it, such as a Nerd Font patch."""
+    return any(name.lower() in wanted for name in [family.name, *family.aliases])
+
+
 def switching_note(ranked: list[Family], names: list[str]) -> str:
     """State the gap to the top of the ranking against the method's noise floor."""
     wanted = {name.lower() for name in names}
-    used = [family for family in ranked if family.name.lower() in wanted]
+    used = [family for family in ranked if configured(family, wanted)]
     if not used or not ranked:
         return ""
     leader, best_used = ranked[0], used[0]
@@ -2303,8 +2309,9 @@ def used_fonts_box(ranked: list[Family], meta: dict[str, Any]) -> str:
     names = meta.get("used_fonts") or []
     if not names:
         return ""
-    by_name = {family.name.lower(): (index, family)
-               for index, family in enumerate(ranked, start=1)}
+    by_name = {name.lower(): (index, family)
+               for index, family in enumerate(ranked, start=1)
+               for name in [*family.aliases, family.name]}
     rows = []
     for name in names:
         found = by_name.get(name.lower())
@@ -2417,7 +2424,8 @@ def css_string(text: str) -> str:
 
 
 def recent_font_faces(families: list[Family]) -> str:
-    """Load uninstalled designs from files beside the report so their previews are real.
+    """Load tested designs from files beside the report so their previews are real for
+    readers who do not have them, including fonts installed on the machine that made it.
 
     The hosted report's CSP allows fonts only from its own origin, so the urls are relative.
     local() comes first, so a reader who has the font uses their own copy. A face with no
@@ -2425,7 +2433,7 @@ def recent_font_faces(families: list[Family]) -> str:
     """
     rules = []
     for family in families:
-        if family.installed or not family.recent:
+        if not family.recent:
             continue
         name = css_string(family.name)
         local = css_string(family.font_family or family.name)
@@ -2835,7 +2843,7 @@ def build_document(families: list[Family], bands: dict[str, tuple[float, float]]
 
     wanted = {name.lower() for name in (meta.get("used_fonts") or [])}
     limit = meta.get("config_fonts_limit", 12)
-    config_fonts = [family for family in ranked if family.name.lower() in wanted]
+    config_fonts = [family for family in ranked if configured(family, wanted)]
     for family in ranked:
         if family not in config_fonts:
             config_fonts.append(family)
