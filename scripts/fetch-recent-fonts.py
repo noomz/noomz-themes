@@ -111,6 +111,26 @@ EXTRA_FONTS: dict[str, dict[str, Any]] = {
         "commit": "0cf7d3ecc8fd9b17c2b8c015f65a2af6d3572198",
         "fonts": r"fonts/ttf/[\w-]+\.ttf", "webfonts": r"fonts/webfonts/[\w-]+\.woff2",
     },
+    # Normal width only: the release also ships four condensed widths, OpenMono Kinky and a Nerd build.
+    "openmono": {
+        "name": "OpenMono", "year": 2026, "license": "SIL OFL",
+        "author": "Anomaly",
+        "website": "https://openmono.com/",
+        "repo": "anomalyco/openmono", "version": "1.001",
+        "commit": "3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff",
+        "fonts": r"fonts/OpenMono/ttf/OpenMono-(?:Thin|ExtraLight|Light|Regular|Medium|SemiBold|Bold"
+                 r"|ExtraBold|Black)?(?:Italic)?\.ttf",
+        "webfonts": r"fonts/OpenMono/woff2/OpenMono-(?:Regular|Italic|Bold|BoldItalic)\.woff2",
+    },
+    # Measured, not served: its webfonts are 1.2 MiB each, and its letters are OpenMono's.
+    "openmono-nerd": {
+        "name": "OpenMono Nerd", "year": 2026, "license": "SIL OFL",
+        "author": "Anomaly",
+        "website": "https://openmono.com/",
+        "repo": "anomalyco/openmono", "version": "1.001",
+        "commit": "3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff",
+        "fonts": r"fonts/OpenMonoNerd/ttf/OpenMonoNerd-[A-Za-z]+\.ttf",
+    },
 }
 WEBFONT_NAME = re.compile(r"[A-Za-z0-9][\w-]*\.woff2")
 
@@ -390,7 +410,8 @@ def fetch_extra(key: str, entry: dict[str, Any], cache: str) -> dict[str, Any]:
         if not row["files"]:
             raise ValueError(f"no file in {entry['repo']} matches {entry['fonts']}")
         row["static_instances"] = write_static_instances(target, row["files"])
-        for path in sorted(path for path in shas if re.fullmatch(entry["webfonts"], path)):
+        for path in sorted(path for path in shas
+                           if entry.get("webfonts") and re.fullmatch(entry["webfonts"], path)):
             font = TTFont(io.BytesIO(read_pinned(f"{raw}/{path}", shas[path])))
             row["webfont_faces"].append({
                 "weight": str(font["OS/2"].usWeightClass),
