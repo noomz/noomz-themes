@@ -85,7 +85,11 @@ EVIDENCE = {
                "Line spacing affects comfort; no monospace line-height trial was found."),
     "monoline": ("direction only",
                  "Small-size cuts historically use lower stroke contrast (Beier et al. "
-                 "2022; Dobres et al. 2016). No tolerable-modulation figure exists."),
+                 "2022; Dobres et al. 2016). No tolerable-modulation figure exists, and "
+                 "nothing says a perfectly even stroke beats a nearly even one, so every "
+                 "face up to 1.30:1 scores full and only visible modulation loses. One "
+                 "pixel of the measurement is about 0.06 of ratio, and one family's "
+                 "weights spread wider than that."),
     "weights": ("capability",
                 "Tuning range available to you. No weight x polarity trial exists."),
     "compact": ("trade-off",
@@ -119,9 +123,13 @@ AXIS_LABELS = {
 RADAR_AXES = ["distinction", "aperture", "density", "rhythm",
               "monoline", "weights", "terminal", "rendering"]
 
-# Stem targets by polarity. Light-on-dark text blooms, so it wants a heavier
-# stroke than dark-on-light text of the same family. These are the bands the
-# weight recommendation is computed against, in stem width as a fraction of em.
+# Stem targets by polarity. Two mechanisms pull opposite ways. A renderer that
+# blends anti-aliased edges in sRGB values thins light-on-dark text and thickens
+# dark-on-light text, which argues for a heavier dark-mode weight. The eye's
+# irradiation and astigmatic halo make light strokes look heavier, which argues for
+# a lighter one. Neither is measured per font here, so these bands are convention.
+# They are the bands the weight recommendation is computed against, in stem width
+# as a fraction of em.
 STEM_TARGET = {
     "light": (0.070, 0.090),
     "dark": (0.090, 0.112),
@@ -132,7 +140,10 @@ STEM_TARGET = {
 # (low, high) with high < low meaning higher raw values score lower.
 DECLARED_SCALES = {
     "aperture": (0.46, 0.56),    # x-height in em: below .46 small text suffers
-    "monoline": (1.35, 1.00),    # stroke contrast: 1.00 monolinear is the good end
+    # stroke contrast: only high contrast is penalised. A linear scale down to 1.00
+    # rewarded pen-drawn faces for measuring flatter than ordinary low-contrast sans
+    # monos, a gap smaller than one pixel of the measurement (about 0.06 at 192 px).
+    "monoline": (1.60, 1.30),
 }
 
 # Distinction is scored by subtraction from a clean slate, because the measured
@@ -2883,7 +2894,8 @@ def build_document(families: list[Family], bands: dict[str, tuple[float, float]]
         f"{bands['x_height'][1]:.2f} em &rarr; 100; measured spread was "
         f"{bands['x_height_observed'][0]:.3f}&ndash;{bands['x_height_observed'][1]:.3f} em",
         f"<b>declared</b> stroke-contrast anchors {bands['contrast'][0]:.2f}:1 &rarr; 0 and "
-        f"{bands['contrast'][1]:.2f}:1 &rarr; 100; measured spread was "
+        f"{bands['contrast'][1]:.2f}:1 and below &rarr; 100, so a pen-drawn face gains "
+        f"nothing over an ordinary low-contrast sans; measured spread was "
         f"{bands['contrast_observed'][0]:.2f}&ndash;{bands['contrast_observed'][1]:.2f}:1",
         "<b>declared</b> distinction is scored by subtraction, not by a scale: "
         f"&minus;{DEDUCTION['no_marked_zero']} when the zero carries no mark, "
@@ -3017,6 +3029,15 @@ halation mechanism is not even named in the two most relevant reviews, and Dobre
 held in both polarities. What follows is therefore a recommendation you are free to
 ignore, sitting on top of a measurement you are not: the stem width of every measured
 weight, per family.</div>
+<p class="note">Two mechanisms pull in opposite directions. The renderer: a terminal that
+blends anti-aliased edge pixels in sRGB values rather than in linear light makes
+dark-on-light text thicker and light-on-dark text thinner, and the loss is largest at
+low pixel density, where most of a stem is edge. That is a setting, not a property of
+the font (kitty: <code>text_composition_strategy</code>), and fixing it there is better than
+compensating with weight. The eye: a bright stroke on a dark ground looks wider than it
+is (irradiation), and astigmatism adds a halo, both larger with the wider pupil of a dim
+room. That one varies by person and no trial in the reviewed set measures it. The
+bands below assume the first mechanism and ignore the second.</p>
 <p class="note">The declared bands are 0.070&ndash;0.090&nbsp;em of stem for light mode and
 0.090&ndash;0.112&nbsp;em for dark mode, and the recommendation is the measured weight
 whose measured stem lands nearest the middle of the band. Where a family has no weight in
@@ -3052,9 +3073,9 @@ Hover or focus a legend row to isolate it.</p>
 nothing, but the axes are not equally load-bearing. <b>Glyph distinction saturates at
 100 for every design in the top eight</b> &mdash; among the coding fonts measured here it is a
 solved problem, and on this evidence it separates only the legacy faces, so use it as a
-filter rather than as a ranking. X-height carries the most weight after it, and density,
-spacing and monolinearity are bands: the middle is best and both ends are worse, so a
-font can lose points for being too light as well as too heavy.</p>
+filter rather than as a ranking. X-height carries the most weight after it. Density and spacing are bands: the middle is
+best and both ends are worse, so a font can lose points for being too light as well as too
+heavy. Monolinearity only penalises visible stroke modulation.</p>
 <p class="note">Weight range is the axis most often overlooked. A family that ships one
 weight cannot be tuned at all, and it is the axis on which the otherwise excellent
 Hack build here loses the most.</p>
