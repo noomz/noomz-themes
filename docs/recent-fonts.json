@@ -2637,7 +2637,7 @@
   },
   {
    "author": "Anomaly",
-   "commit": "3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff",
+   "commit": "fc80ae333f947c83fb524d782c55c9726b004726",
    "extra": true,
    "files": [
     "OpenMono-Black.ttf",
@@ -2666,34 +2666,34 @@
    "source": "upstream",
    "static_instances": [],
    "status": "fetched",
-   "version": "1.001",
+   "version": "1.002",
    "webfont_faces": [
     {
      "file": "fonts/openmono/OpenMono-Bold.woff2",
-     "sha": "c8fef3ce13f1343472ce94bcdde7e71a949ce8ee",
+     "sha": "40728c7971c775b21f4cfa55bc20661ae6b7cf94",
      "style": "normal",
-     "url": "https://raw.githubusercontent.com/anomalyco/openmono/3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff/fonts/OpenMono/woff2/OpenMono-Bold.woff2",
+     "url": "https://raw.githubusercontent.com/anomalyco/openmono/fc80ae333f947c83fb524d782c55c9726b004726/fonts/OpenMono/woff2/OpenMono-Bold.woff2",
      "weight": "700"
     },
     {
      "file": "fonts/openmono/OpenMono-BoldItalic.woff2",
-     "sha": "61190cc8aa9dd2e9f42d155087bf8d7b7bf94813",
+     "sha": "5ce1b60e84ffc93705f4c75ae7e10426580d4670",
      "style": "italic",
-     "url": "https://raw.githubusercontent.com/anomalyco/openmono/3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff/fonts/OpenMono/woff2/OpenMono-BoldItalic.woff2",
+     "url": "https://raw.githubusercontent.com/anomalyco/openmono/fc80ae333f947c83fb524d782c55c9726b004726/fonts/OpenMono/woff2/OpenMono-BoldItalic.woff2",
      "weight": "700"
     },
     {
      "file": "fonts/openmono/OpenMono-Italic.woff2",
-     "sha": "c7f217c1f602b2edc00ab6dd9ef7a8de9ddcfb3c",
+     "sha": "21993b5d82c8041b7fab03d7adf2c785ed2a3ec2",
      "style": "italic",
-     "url": "https://raw.githubusercontent.com/anomalyco/openmono/3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff/fonts/OpenMono/woff2/OpenMono-Italic.woff2",
+     "url": "https://raw.githubusercontent.com/anomalyco/openmono/fc80ae333f947c83fb524d782c55c9726b004726/fonts/OpenMono/woff2/OpenMono-Italic.woff2",
      "weight": "400"
     },
     {
      "file": "fonts/openmono/OpenMono-Regular.woff2",
-     "sha": "3623be7facb2d3044f7fefa85f8ab96535c5e901",
+     "sha": "c7caa44ba35b58a85f646d34d27f7039f47a968b",
      "style": "normal",
-     "url": "https://raw.githubusercontent.com/anomalyco/openmono/3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff/fonts/OpenMono/woff2/OpenMono-Regular.woff2",
+     "url": "https://raw.githubusercontent.com/anomalyco/openmono/fc80ae333f947c83fb524d782c55c9726b004726/fonts/OpenMono/woff2/OpenMono-Regular.woff2",
      "weight": "400"
     }
    ],
@@ -2702,13 +2702,17 @@
   },
   {
    "author": "Anomaly",
-   "commit": "3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff",
+   "commit": "fc80ae333f947c83fb524d782c55c9726b004726",
    "extra": true,
    "files": [
     "OpenMonoNerd-Bold.ttf",
     "OpenMonoNerd-BoldItalic.ttf",
     "OpenMonoNerd-Italic.ttf",
-    "OpenMonoNerd-Regular.ttf"
+    "OpenMonoNerd-Medium.ttf",
+    "OpenMonoNerd-MediumItalic.ttf",
+    "OpenMonoNerd-Regular.ttf",
+    "OpenMonoNerd-SemiBold.ttf",
+    "OpenMonoNerd-SemiBoldItalic.ttf"
    ],
    "key": "openmono-nerd",
    "license": "SIL OFL",
@@ -2717,7 +2721,7 @@
    "source": "upstream",
    "static_instances": [],
    "status": "fetched",
-   "version": "1.001",
+   "version": "1.002",
    "webfont_faces": [],
    "website": "https://openmono.com/",
    "year": 2026

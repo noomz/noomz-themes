@@ -1895,7 +1895,7 @@ BOARD_VIEWS = [
 ]
 # Offered only when the statistic replicated the paper's Table 1 for this algorithm.
 TEXT_IMAGE_VIEWS = {
-    "ac": View("stripes", "Predicted reading speed", "stripe", "up", {}, ["image"]),
+    "ac": View("stripes", "Stripe peak, lowest first", "stripe", "up", {}, ["image"]),
     "residual": View("comfort", "Predicted comfort", "residual", "up", {}, ["image"]),
 }
 

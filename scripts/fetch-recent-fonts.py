@@ -116,8 +116,8 @@ EXTRA_FONTS: dict[str, dict[str, Any]] = {
         "name": "OpenMono", "year": 2026, "license": "SIL OFL",
         "author": "Anomaly",
         "website": "https://openmono.com/",
-        "repo": "anomalyco/openmono", "version": "1.001",
-        "commit": "3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff",
+        "repo": "anomalyco/openmono", "version": "1.002",
+        "commit": "fc80ae333f947c83fb524d782c55c9726b004726",
         "fonts": r"fonts/OpenMono/ttf/OpenMono-(?:Thin|ExtraLight|Light|Regular|Medium|SemiBold|Bold"
                  r"|ExtraBold|Black)?(?:Italic)?\.ttf",
         "webfonts": r"fonts/OpenMono/woff2/OpenMono-(?:Regular|Italic|Bold|BoldItalic)\.woff2",
@@ -127,8 +127,8 @@ EXTRA_FONTS: dict[str, dict[str, Any]] = {
         "name": "OpenMono Nerd", "year": 2026, "license": "SIL OFL",
         "author": "Anomaly",
         "website": "https://openmono.com/",
-        "repo": "anomalyco/openmono", "version": "1.001",
-        "commit": "3eeaab3859c4bc7e4bb1a3502900fcdb6c6cffff",
+        "repo": "anomalyco/openmono", "version": "1.002",
+        "commit": "fc80ae333f947c83fb524d782c55c9726b004726",
         "fonts": r"fonts/OpenMonoNerd/ttf/OpenMonoNerd-[A-Za-z]+\.ttf",
     },
 }
