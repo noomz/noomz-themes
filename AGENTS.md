@@ -73,7 +73,9 @@ python3 scripts/font-metrics.py --extra-fonts .cache/recent-fonts && python3 scr
 report shows a text-image column as replicated only while the validation's algorithm version
 matches the measurements'. `font-metrics.py --text-image-only` re-measures just those fields in
 place. Tests: `python3 -m pytest tests/test_text_image.py`. Label these columns as image
-statistics with predicted reading speed or comfort, never as eye strain.
+statistics, never as predicted reading speed or eye strain: no standard measure ranks typefaces by
+reading speed, and the stripe peak was never tested within monospace or on code
+(see `.planning/RESEARCH-reading-speed-measure.md`).
 
 Omit `--extra-fonts` and the post-2019 test fonts drop out of the report. If
 `.cache/recent-fonts` is missing, run `uv run scripts/fetch-recent-fonts.py` first.
