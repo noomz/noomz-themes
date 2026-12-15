@@ -1,0 +1,31 @@
+{
+  "id": "sonokai-maia-wcag",
+  "display_name": "sonokai-maia-wcag",
+  "dark": true,
+  "fg": "#e1e2e3",
+  "bg": "#273136",
+  "cursor": "#f3a96a",
+  "black": "#313b42",
+  "red": "#f9919d",
+  "green": "#9cd57b",
+  "yellow": "#e3d367",
+  "blue": "#78cee9",
+  "purple": "#bba2f8",
+  "cyan": "#7cd5f1",
+  "white": "#abafb1",
+  "bright_black": "#abafb1",
+  "bright_red": "#f3a96a",
+  "bright_green": "#9cd57b",
+  "bright_yellow": "#f3a96a",
+  "bright_blue": "#78cee9",
+  "bright_purple": "#bba2f8",
+  "bright_cyan": "#7cd5f1",
+  "bright_white": "#e1e2e3",
+  "chrome": {
+    "accent": "#f9919d",
+    "success": "#9cd57b",
+    "warning": "#e3d367",
+    "error": "#f9919d",
+    "info": "#78cee9"
+  }
+}

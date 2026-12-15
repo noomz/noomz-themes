@@ -1,0 +1,31 @@
+{
+  "id": "kanagawa-lotus",
+  "display_name": "kanagawa-lotus",
+  "dark": false,
+  "fg": "#545464",
+  "bg": "#f2ecbc",
+  "cursor": "#cc6d00",
+  "black": "#8a8980",
+  "red": "#e82424",
+  "green": "#6f894e",
+  "yellow": "#597b75",
+  "blue": "#4d699b",
+  "purple": "#624c83",
+  "cyan": "#4e8ca2",
+  "white": "#a09cac",
+  "bright_black": "#8a8980",
+  "bright_red": "#e82424",
+  "bright_green": "#6f894e",
+  "bright_yellow": "#cc6d00",
+  "bright_blue": "#6693bf",
+  "bright_purple": "#624c83",
+  "bright_cyan": "#4e8ca2",
+  "bright_white": "#f2ecbc",
+  "chrome": {
+    "accent": "#624c83",
+    "success": "#6f894e",
+    "warning": "#e98a00",
+    "error": "#e82424",
+    "info": "#4d699b"
+  }
+}

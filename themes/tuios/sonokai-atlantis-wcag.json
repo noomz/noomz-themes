@@ -1,0 +1,31 @@
+{
+  "id": "sonokai-atlantis-wcag",
+  "display_name": "sonokai-atlantis-wcag",
+  "dark": true,
+  "fg": "#e1e3e4",
+  "bg": "#2a2f38",
+  "cursor": "#f69c5e",
+  "black": "#333846",
+  "red": "#ff909e",
+  "green": "#9dd274",
+  "yellow": "#eacb64",
+  "blue": "#72cce8",
+  "purple": "#bfa3f4",
+  "cyan": "#7ad5f1",
+  "white": "#acb1bc",
+  "bright_black": "#acb1bc",
+  "bright_red": "#f69c5e",
+  "bright_green": "#9dd274",
+  "bright_yellow": "#f69c5e",
+  "bright_blue": "#72cce8",
+  "bright_purple": "#bfa3f4",
+  "bright_cyan": "#7ad5f1",
+  "bright_white": "#e1e3e4",
+  "chrome": {
+    "accent": "#ff909e",
+    "success": "#9dd274",
+    "warning": "#eacb64",
+    "error": "#ff909e",
+    "info": "#72cce8"
+  }
+}

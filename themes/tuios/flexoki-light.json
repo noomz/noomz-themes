@@ -1,0 +1,31 @@
+{
+  "id": "flexoki-light",
+  "display_name": "flexoki-light",
+  "dark": false,
+  "fg": "#100f0f",
+  "bg": "#fffcf0",
+  "cursor": "#bc5215",
+  "black": "#6f6e69",
+  "red": "#af3029",
+  "green": "#637c0b",
+  "yellow": "#936f01",
+  "blue": "#205ea6",
+  "purple": "#5e409d",
+  "cyan": "#248179",
+  "white": "#6f6e69",
+  "bright_black": "#6f6e69",
+  "bright_red": "#bc5215",
+  "bright_green": "#637c0b",
+  "bright_yellow": "#bc5215",
+  "bright_blue": "#205ea6",
+  "bright_purple": "#5e409d",
+  "bright_cyan": "#248179",
+  "bright_white": "#fffcf0",
+  "chrome": {
+    "accent": "#bc5215",
+    "success": "#637c0b",
+    "warning": "#936f01",
+    "error": "#af3029",
+    "info": "#205ea6"
+  }
+}

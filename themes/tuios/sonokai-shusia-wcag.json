@@ -1,0 +1,31 @@
+{
+  "id": "sonokai-shusia-wcag",
+  "display_name": "sonokai-shusia-wcag",
+  "dark": true,
+  "fg": "#e3e1e4",
+  "bg": "#2d2a2e",
+  "cursor": "#f0996f",
+  "black": "#37343a",
+  "red": "#fa8fa9",
+  "green": "#9ecd6f",
+  "yellow": "#e5c463",
+  "blue": "#7accd7",
+  "purple": "#b1a4f3",
+  "cyan": "#78dce8",
+  "white": "#b0adb3",
+  "bright_black": "#b0adb3",
+  "bright_red": "#f0996f",
+  "bright_green": "#9ecd6f",
+  "bright_yellow": "#f0996f",
+  "bright_blue": "#7accd7",
+  "bright_purple": "#b1a4f3",
+  "bright_cyan": "#78dce8",
+  "bright_white": "#e3e1e4",
+  "chrome": {
+    "accent": "#fa8fa9",
+    "success": "#9ecd6f",
+    "warning": "#e5c463",
+    "error": "#fa8fa9",
+    "info": "#7accd7"
+  }
+}

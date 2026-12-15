@@ -1,0 +1,31 @@
+{
+  "id": "sonokai-atlantis",
+  "display_name": "sonokai-atlantis",
+  "dark": true,
+  "fg": "#e1e3e4",
+  "bg": "#2a2f38",
+  "cursor": "#f69c5e",
+  "black": "#181a1c",
+  "red": "#ff6578",
+  "green": "#9dd274",
+  "yellow": "#eacb64",
+  "blue": "#72cce8",
+  "purple": "#ba9cf3",
+  "cyan": "#f69c5e",
+  "white": "#e1e3e4",
+  "bright_black": "#828a9a",
+  "bright_red": "#ff6578",
+  "bright_green": "#9dd274",
+  "bright_yellow": "#eacb64",
+  "bright_blue": "#72cce8",
+  "bright_purple": "#ba9cf3",
+  "bright_cyan": "#f69c5e",
+  "bright_white": "#e1e3e4",
+  "chrome": {
+    "accent": "#ff6578",
+    "success": "#9dd274",
+    "warning": "#eacb64",
+    "error": "#ff6578",
+    "info": "#72cce8"
+  }
+}

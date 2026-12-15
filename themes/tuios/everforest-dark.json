@@ -1,0 +1,31 @@
+{
+  "id": "everforest-dark",
+  "display_name": "everforest-dark",
+  "dark": true,
+  "fg": "#d3c6aa",
+  "bg": "#2d353b",
+  "cursor": "#e69875",
+  "black": "#343f44",
+  "red": "#e67e80",
+  "green": "#a7c080",
+  "yellow": "#dbbc7f",
+  "blue": "#7fbbb3",
+  "purple": "#d699b6",
+  "cyan": "#83c092",
+  "white": "#9da9a0",
+  "bright_black": "#939f97",
+  "bright_red": "#e69875",
+  "bright_green": "#a7c080",
+  "bright_yellow": "#e69875",
+  "bright_blue": "#7fbbb3",
+  "bright_purple": "#d699b6",
+  "bright_cyan": "#83c092",
+  "bright_white": "#d3c6aa",
+  "chrome": {
+    "accent": "#a7c080",
+    "success": "#a7c080",
+    "warning": "#dbbc7f",
+    "error": "#e67e80",
+    "info": "#7fbbb3"
+  }
+}

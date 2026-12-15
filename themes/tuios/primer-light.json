@@ -1,0 +1,31 @@
+{
+  "id": "primer-light",
+  "display_name": "primer-light",
+  "dark": false,
+  "fg": "#1f2328",
+  "bg": "#ffffff",
+  "cursor": "#633c01",
+  "black": "#59636e",
+  "red": "#cf222e",
+  "green": "#116329",
+  "yellow": "#4d2d00",
+  "blue": "#0969da",
+  "purple": "#8250df",
+  "cyan": "#0072ef",
+  "white": "#59636e",
+  "bright_black": "#59636e",
+  "bright_red": "#a40e26",
+  "bright_green": "#1a7f37",
+  "bright_yellow": "#633c01",
+  "bright_blue": "#0072ef",
+  "bright_purple": "#8250df",
+  "bright_cyan": "#0072ef",
+  "bright_white": "#ffffff",
+  "chrome": {
+    "accent": "#0969da",
+    "success": "#116329",
+    "warning": "#4d2d00",
+    "error": "#cf222e",
+    "info": "#0969da"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "sonokai-espresso-wcag",
+  "display_name": "sonokai-espresso-wcag",
+  "dark": true,
+  "fg": "#e4e3e1",
+  "bg": "#312c2b",
+  "cursor": "#f1977e",
+  "black": "#393230",
+  "red": "#fa8fa2",
+  "green": "#a6cd77",
+  "yellow": "#f0c66f",
+  "blue": "#81d0c9",
+  "purple": "#a8a9e4",
+  "cyan": "#85dad2",
+  "white": "#b6aca8",
+  "bright_black": "#b6aca8",
+  "bright_red": "#f1977e",
+  "bright_green": "#a6cd77",
+  "bright_yellow": "#f1977e",
+  "bright_blue": "#81d0c9",
+  "bright_purple": "#a8a9e4",
+  "bright_cyan": "#85dad2",
+  "bright_white": "#e4e3e1",
+  "chrome": {
+    "accent": "#fa8fa2",
+    "success": "#a6cd77",
+    "warning": "#f0c66f",
+    "error": "#fa8fa2",
+    "info": "#81d0c9"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "modus-operandi-tinted",
+  "display_name": "modus-operandi-tinted",
+  "dark": false,
+  "fg": "#000000",
+  "bg": "#fbf7f0",
+  "cursor": "#8a290f",
+  "black": "#595959",
+  "red": "#a60000",
+  "green": "#006300",
+  "yellow": "#6d5000",
+  "blue": "#0031a9",
+  "purple": "#721045",
+  "cyan": "#00598b",
+  "white": "#595959",
+  "bright_black": "#595959",
+  "bright_red": "#8a290f",
+  "bright_green": "#006300",
+  "bright_yellow": "#8a290f",
+  "bright_blue": "#3546c2",
+  "bright_purple": "#721045",
+  "bright_cyan": "#005f5f",
+  "bright_white": "#fbf7f0",
+  "chrome": {
+    "accent": "#0031a9",
+    "success": "#006300",
+    "warning": "#6d5000",
+    "error": "#a60000",
+    "info": "#0031a9"
+  }
+}

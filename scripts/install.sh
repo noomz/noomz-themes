@@ -15,8 +15,25 @@ install_herdr() {
   printf '%s\n' "Installed Herdr presets in $dest (active config unchanged)."
 }
 
+install_tuios() {
+  # tuios uses ~/Library/Application Support on macOS unless XDG_CONFIG_HOME is set.
+  if command -v tuios >/dev/null 2>&1; then
+    dest="$(dirname -- "$(tuios config path)")/themes"
+  else
+    dest="${XDG_CONFIG_HOME:-$HOME/.config}/tuios/themes"
+  fi
+  mkdir -p "$dest"
+  cp "$ROOT"/themes/tuios/*.json "$dest/"
+  printf '%s\n' "Installed tuios themes in $dest (active config unchanged)."
+}
+
 if [ "${1:-}" = "--herdr-only" ]; then
   install_herdr
+  exit 0
+fi
+
+if [ "${1:-}" = "--tuios-only" ]; then
+  install_tuios
   exit 0
 fi
 
@@ -35,6 +52,7 @@ else
 fi
 
 install_herdr
+install_tuios
 copy_claude_themes "$HOME/.claude/themes"
 
 ccs_count=0

@@ -1,0 +1,31 @@
+{
+  "id": "everforest-light",
+  "display_name": "everforest-light",
+  "dark": false,
+  "fg": "#5c6a72",
+  "bg": "#fdf6e3",
+  "cursor": "#b95309",
+  "black": "#687566",
+  "red": "#e10d09",
+  "green": "#697801",
+  "yellow": "#946a00",
+  "blue": "#2f789f",
+  "purple": "#c92b98",
+  "cyan": "#287f5e",
+  "white": "#a6b0a0",
+  "bright_black": "#687566",
+  "bright_red": "#b95309",
+  "bright_green": "#93b259",
+  "bright_yellow": "#b95309",
+  "bright_blue": "#2f789f",
+  "bright_purple": "#c92b98",
+  "bright_cyan": "#287f5e",
+  "bright_white": "#fdf6e3",
+  "chrome": {
+    "accent": "#93b259",
+    "success": "#697801",
+    "warning": "#946a00",
+    "error": "#e10d09",
+    "info": "#2f789f"
+  }
+}

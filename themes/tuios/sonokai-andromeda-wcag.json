@@ -1,0 +1,31 @@
+{
+  "id": "sonokai-andromeda-wcag",
+  "display_name": "sonokai-andromeda-wcag",
+  "dark": true,
+  "fg": "#e1e3e4",
+  "bg": "#2b2d3a",
+  "cursor": "#f89860",
+  "black": "#333648",
+  "red": "#fc8da2",
+  "green": "#9ed06c",
+  "yellow": "#edc763",
+  "blue": "#6dcae8",
+  "purple": "#c1a0ef",
+  "cyan": "#77d5f0",
+  "white": "#acaeba",
+  "bright_black": "#acaeba",
+  "bright_red": "#f89860",
+  "bright_green": "#9ed06c",
+  "bright_yellow": "#f89860",
+  "bright_blue": "#6dcae8",
+  "bright_purple": "#c1a0ef",
+  "bright_cyan": "#77d5f0",
+  "bright_white": "#e1e3e4",
+  "chrome": {
+    "accent": "#fc8da2",
+    "success": "#9ed06c",
+    "warning": "#edc763",
+    "error": "#fc8da2",
+    "info": "#6dcae8"
+  }
+}

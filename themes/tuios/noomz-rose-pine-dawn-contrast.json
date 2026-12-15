@@ -1,0 +1,31 @@
+{
+  "id": "noomz-rose-pine-dawn-contrast",
+  "display_name": "noomz-rose-pine-dawn-contrast",
+  "dark": false,
+  "fg": "#575279",
+  "bg": "#faf4ed",
+  "cursor": "#ea9d34",
+  "black": "#9893a5",
+  "red": "#b4637a",
+  "green": "#286983",
+  "yellow": "#ea9d34",
+  "blue": "#286983",
+  "purple": "#907aa9",
+  "cyan": "#56949f",
+  "white": "#9893a5",
+  "bright_black": "#9893a5",
+  "bright_red": "#d7827e",
+  "bright_green": "#286983",
+  "bright_yellow": "#ea9d34",
+  "bright_blue": "#286983",
+  "bright_purple": "#d7827e",
+  "bright_cyan": "#56949f",
+  "bright_white": "#faf4ed",
+  "chrome": {
+    "accent": "#685380",
+    "success": "#3c676f",
+    "warning": "#c17814",
+    "error": "#8e4459",
+    "info": "#907aa9"
+  }
+}

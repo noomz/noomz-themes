@@ -182,6 +182,25 @@ kitty +kitten themes primer-dark
 
 Gruvbox Dark and Light and Ayu Light and Mirage are omitted from the kitty ports. The kitty-themes catalog already ships them.
 
+### tuios
+
+Run `bash scripts/install.sh --tuios-only` to copy the JSON themes into tuios's themes
+directory (`~/Library/Application Support/tuios/themes/` on macOS, or
+`$XDG_CONFIG_HOME/tuios/themes/` when that is set). The full installer also copies them.
+Running clients pick them up at once. Then pick one with `Ctrl+P` → Theme picker, or set it:
+
+```toml
+[appearance]
+theme = "sonokai-espresso"
+```
+
+Regenerate them with `python3 scripts/emit-tuios-themes.py`. The ANSI slots use the same
+mapping as the kitty ports; `chrome` takes the accent and status colours from the pi theme.
+The generator skips palettes tuios already ships: Ayu Light and Mirage, all four Catppuccin
+flavours, both Gruvbox variants, Kanagawa Wave, Rosé Pine, Moon and Dawn, Tokyo Night Day
+and Storm, and Primer dark. Kanagawa Lotus is `kanagawa-lotus`, because tuios's
+`kanagawa` is Wave.
+
 ## Claude Code validation
 
 Claude Code custom themes use the documented `name`, `base`, and `overrides` contract. Unknown override tokens are silently ignored by Claude Code, so this repo includes a validator to catch schema mistakes, invalid color syntax, and accidental undocumented tokens.
@@ -277,8 +296,10 @@ themes/
   claude/*.json
   pi.dev/*.json
   hermes/*.yaml
+  tuios/*.json
 scripts/
   install.sh
+  emit-tuios-themes.py
   validate-claude-theme.py
   palette-report.py
   fetch-recent-fonts.py
