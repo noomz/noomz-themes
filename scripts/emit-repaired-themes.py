@@ -370,12 +370,21 @@ def emit_sonokai():
                  accent_var='red')
         for key in ('red', 'orange', 'yellow', 'green', 'blue', 'purple'):
             c[key] = p[key]
+        # Claude and pi: sainnhe's values as nvim shows them, under the plain slug.
+        slug = c['slug']
+        dump_json(ROOT / 'themes' / 'claude' / f'{slug}.json', claude(c['title'], c['base'], c))
+        dump_json(ROOT / 'themes' / 'pi.dev' / f'{slug}.json', pi_from(c, 'red'))
+        # Repaired: each role lifted to 4.5:1 on the worst surface, tinted panels included.
         surfaces = [c[key] for key in ('bg', 'raised', 'hover', 'selection', 'info', 'added_bg', 'removed_bg')]
         for role in ('text', 'dim', 'red', 'orange', 'yellow', 'green', 'blue', 'cyan', 'purple'):
             worst = min(surfaces, key=lambda bg: pr.wcag(c[role], bg))
             if pr.wcag(c[role], worst) < 4.5:
                 c[role], _ = pr.repair_cost(c[role], worst)
-        emit_new(c)
+        wcag = dict(c, slug=f'{slug}-wcag', title=f"{c['title']} WCAG")
+        dump_json(ROOT / 'themes' / 'claude' / f"{wcag['slug']}.json", claude(wcag['title'], c['base'], wcag))
+        dump_json(ROOT / 'themes' / 'pi.dev' / f"{wcag['slug']}.json", pi_from(wcag, 'red'))
+        hermes(ROOT / 'themes' / 'hermes' / f'{slug}.yaml', slug, c['desc'], hermes_colors(c))
+        print(f'wrote {slug} + {slug}-wcag (claude, pi), {slug} (hermes, repaired)')
 
 
 def main():

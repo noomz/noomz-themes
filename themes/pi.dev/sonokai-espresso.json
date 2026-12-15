@@ -4,22 +4,22 @@
   "vars": {
     "base": "#312c2b",
     "text": "#e4e3e1",
-    "muted": "#b6aca8",
-    "dim": "#b6aca8",
+    "muted": "#90817b",
+    "dim": "#90817b",
     "raised": "#393230",
     "border": "#6a5e59",
     "selection": "#49403c",
     "infoBg": "#354157",
     "addedBgDim": "#394634",
     "removedBgDim": "#55393d",
-    "red": "#fa8fa2",
-    "orange": "#f1977e",
+    "red": "#f86882",
+    "orange": "#f08d71",
     "yellow": "#f0c66f",
     "green": "#a6cd77",
     "cyan": "#85dad2",
     "blue": "#81d0c9",
-    "purple": "#a8a9e4",
-    "accent": "#fa8fa2"
+    "purple": "#9fa0e1",
+    "accent": "#f86882"
   },
   "colors": {
     "accent": "red",

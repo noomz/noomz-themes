@@ -11,7 +11,7 @@ Currently included for Claude Code, pi.dev, Hermes Agent, and kitty:
 - `tokyo-night-day` (TokyoNight Day-inspired adaptation)
 - `tokyo-night-storm` (dark blue Storm palette)
 - `ayu-light` and `ayu-mirage` (light and dark Ayu adaptations)
-- Sonokai: `sonokai` (Default), `sonokai-shusia`, `sonokai-andromeda`, `sonokai-atlantis`, `sonokai-maia`, and `sonokai-espresso` (all five clients)
+- Sonokai: `sonokai` (Default), `sonokai-shusia`, `sonokai-andromeda`, `sonokai-atlantis`, `sonokai-maia`, and `sonokai-espresso` (all five clients). In Claude Code, pi, kitty, Herdr and tuios these keep sainnhe's upstream colours, as nvim shows them; the contrast-repaired ports ship there as `sonokai*-wcag`. Hermes keeps the repaired colours under the plain slugs.
 - `everforest-light` (Everforest Light Medium; failing roles lightness-repaired to 4.5:1 on `bg0`)
 - `everforest-dark` (Everforest Dark Medium; grey1 `#939f97` lifted to 4.5:1 on `bg0`)
 - `gruvbox-light` (Gruvbox light; gray, green, yellow, aqua lifted to 4.5:1 on `bg0`)
@@ -39,7 +39,7 @@ For a warm dark theme, try `sonokai-espresso`; for pink accents on plum, try `so
 
 Palette sources:
 
-- Sonokai: [sainnhe’s six upstream palettes](https://github.com/sainnhe/sonokai/blob/b023c5280b16fe2366f5e779d8d2756b3e5ee9c3/autoload/sonokai.vim) ([MIT license](licenses/sonokai.txt)). The ports keep upstream backgrounds and adjust foreground lightness where needed.
+- Sonokai: [sainnhe’s six upstream palettes](https://github.com/sainnhe/sonokai/blob/b023c5280b16fe2366f5e779d8d2756b3e5ee9c3/autoload/sonokai.vim) ([MIT license](licenses/sonokai.txt)). The ports keep upstream backgrounds; only the `-wcag` ports and Hermes adjust foreground lightness.
 
 - Modus: https://protesilaos.com/emacs/modus-themes-colors
 - Kanagawa/Kawakawa adaptation: https://github.com/rebelot/kanagawa.nvim
@@ -160,7 +160,7 @@ reopen Settings → Theme and scroll past the built-ins to preview or apply a pr
 Stock Herdr 0.9.5 reads custom colors inline, not from a theme directory. To apply one later, merge the preset’s `[theme.custom]`
 keys into that table in your Herdr config; do not add a second table of the same name.
 
-Regenerate the presets with `python3 scripts/emit-herdr-themes.py`. The generator
+Regenerate the presets with `python3 scripts/emit-herdr-themes.py`, then `python3 scripts/emit-sonokai-upstream.py` for the upstream Sonokai kitty and Herdr themes. The generator
 skips palettes Herdr already ships: Catppuccin Latte and Mocha, both Gruvbox
 variants, Kanagawa Lotus and Wave, Rosé Pine and Dawn, and Tokyo Night Day.
 Rosé Pine Moon and the higher-contrast Dawn remain separate presets.

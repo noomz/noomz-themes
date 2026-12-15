@@ -41,4 +41,7 @@ if __name__ == "__main__":
     out.mkdir(exist_ok=True)
     for path in sorted((THEMES / "pi.dev").glob("*.json")):
         if path.stem not in BUILT_INS:
+            # Upstream sonokai presets come from emit-sonokai-upstream.py.
+            if path.stem.startswith("sonokai") and not path.stem.endswith("-wcag"):
+                continue
             (out / path.with_suffix(".toml").name).write_text(render(json.loads(path.read_text())))

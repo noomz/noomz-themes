@@ -107,6 +107,9 @@ def main():
             skipped += 1
             continue
         theme = json.loads(path.read_text())
+        # Upstream sonokai kitty themes come from emit-sonokai-upstream.py.
+        if slug.startswith('sonokai') and not slug.endswith('-wcag'):
+            continue
         (OUT / f'{slug}.conf').write_text(render(slug, ansi(theme)))
         wrote += 1
         print(f'wrote {slug}')

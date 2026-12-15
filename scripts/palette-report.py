@@ -332,7 +332,7 @@ SCHEME_SOURCES = [
 
 def add_shipped_ports():
     root = pathlib.Path(__file__).resolve().parents[1] / 'themes/pi.dev'
-    families = [('Sonokai', 'sainnhe', 'sainnhe/sonokai', 'sonokai*.json'),
+    families = [('Sonokai', 'sainnhe', 'sainnhe/sonokai', 'sonokai*-wcag.json'),
                 ('Ayu', 'Ayu community', 'ayu-theme/ayu-colors', 'ayu-*.json'),
                 ('Tokyo Night Storm', 'Folke Lemaitre', 'folke/tokyonight.nvim', 'tokyo-night-storm.json')]
     for name, author, upstream, pattern in families:
