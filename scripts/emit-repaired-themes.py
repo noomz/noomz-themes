@@ -198,6 +198,7 @@ def claude(name, base, c):
             'diffRemovedDimmed': c.get('removed_dim', c['red']),
             'diffAddedWord': c['green'],
             'diffRemovedWord': c['red'],
+            **c.get('claude_diff', {}),
             'red_FOR_SUBAGENTS_ONLY': c['red'],
             'blue_FOR_SUBAGENTS_ONLY': c['blue'],
             'green_FOR_SUBAGENTS_ONLY': c['green'],
@@ -370,7 +371,13 @@ def emit_sonokai():
                  accent_var='red')
         for key in ('red', 'orange', 'yellow', 'green', 'blue', 'purple'):
             c[key] = p[key]
-        # Claude and pi: sainnhe's values as nvim shows them, under the plain slug.
+        if style == 'shusia':
+            c['claude_diff'] = {
+                'diffAdded': '#323c2f', 'diffRemoved': '#462f35',
+                'diffAddedDimmed': '#30352e', 'diffRemovedDimmed': '#392d32',
+                'diffAddedWord': p['bg_green'], 'diffRemovedWord': p['bg_red'],
+            }
+        # Plain slugs keep upstream foreground colors.
         slug = c['slug']
         dump_json(ROOT / 'themes' / 'claude' / f'{slug}.json', claude(c['title'], c['base'], c))
         dump_json(ROOT / 'themes' / 'pi.dev' / f'{slug}.json', pi_from(c, 'red'))
